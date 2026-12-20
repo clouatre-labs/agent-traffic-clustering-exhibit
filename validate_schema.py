@@ -203,7 +203,15 @@ def main(argv):
         print("Self-test passed: valid fixture accepted, malformed fixture rejected.")
         return 0
 
-    files = [pathlib.Path(arg) for arg in argv if not arg.startswith("-")]
+    files = []
+    for arg in argv:
+        if arg.startswith("-"):
+            continue
+        path = pathlib.Path(arg)
+        if path.is_dir():
+            files += sorted(path.glob("*.json"))
+        else:
+            files.append(path)
     if not files:
         for directory in DATA_DIRS:
             if directory.is_dir():
