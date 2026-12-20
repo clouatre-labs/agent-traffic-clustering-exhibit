@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it using the metadata below."
+type: dataset
+title: "Agent Traffic Clustering Exhibit"
+authors:
+  - family-names: "Clouatre"
+    given-names: "Hugues"
+    orcid: "https://orcid.org/0009-0000-9893-3113"
+repository-code: https://github.com/clouatre/agent-traffic-clustering-exhibit
+license: Apache-2.0
+date-released: "2026-12-20"
+version: "0.1.0"
+abstract: >
+  A pre-registered clustering study of agent and crawler web traffic that
+  surfaces undeclared and impersonating AI bots. User-agent token bags and
+  header-presence bits are clustered with k-means, DBSCAN, and agglomerative
+  Ward; agreement with known-operator labels is evaluated against a
+  permutation null under a sealed analysis plan.
+keywords:
+  - ai-agents
+  - bot-detection
+  - clustering
+  - pre-registered-experiment
+  - reproducibility
+  - cloudflare-radar
