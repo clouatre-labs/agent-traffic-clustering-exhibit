@@ -27,12 +27,29 @@ analysis; all other findings are descriptive.
 
 ## Status
 
-**Sealed primary result: pending.** The primary endpoint (adjusted Rand index
-against known-operator labels, tested against a 10,000-permutation null) is
-sealed in [seal/](seal/) after the pilot and is read only in the sealed-run
-phase. Everything below that line is descriptive: cluster structure, silhouette
+**Sealed primary result: read.** The primary endpoint (adjusted Rand index
+against known-operator labels, tested against a 10,000-permutation null) was
+read in the sealed-run phase. Operator structure is weak but statistically
+detectable on the labeled corpus (k-means ARI 0.0397, p=0.0013; Ward ARI 0.0449,
+p=0.0002); DBSCAN with the sealed pilot-quantile eps is not (p=0.46).
+Everything below that line is descriptive: cluster structure, silhouette
 curves, and allowlist-volume change-point descriptions carry no inferential
 claim. See [METHODOLOGY.md](METHODOLOGY.md) for the pre-registered protocol.
+
+
+## Sealed endpoints
+
+Numbers re-derive from committed raw records via `uv run python scripts/analyze.py --sealed-run`; see [results/sealed-endpoints.json](results/sealed-endpoints.json) and [results/findings.md](results/findings.md).
+
+| Endpoint | Value | Note |
+| --- | --- | --- |
+| k* (silhouette argmax) | Mintlify 5, Radar 2 | descriptive |
+| ARI k-means (Mintlify) | 0.0397, p=0.0013 | significant at alpha=0.05 |
+| ARI Ward (Mintlify) | 0.0449, p=0.0002 | significant at alpha=0.05 |
+| ARI DBSCAN (Mintlify) | 0.0007, p=0.4592 | not significant |
+| ARI (Radar) | 0.0000, all families | labeling artifact: unique operator per record |
+| Long-tail allowlist share | 0.3591 -> 0.3373 | descriptive, pinned 4-week Radar window |
+
 
 ## Phases
 
