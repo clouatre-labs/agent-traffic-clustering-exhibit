@@ -5,6 +5,7 @@ description = "Pre-registered clustering exhibit over agent and crawler traffic 
 requires-python = ">=3.11"
 dependencies = [
     "scikit-learn==1.7.2",
+    "matplotlib==3.10.8",
 ]
 
 [tool.uv]
