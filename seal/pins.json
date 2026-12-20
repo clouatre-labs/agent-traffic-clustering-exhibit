@@ -1,0 +1,15 @@
+{
+  "radar": {
+    "endpoint": "https://api.cloudflare.com/client/v4/radar/ai/bots/summary/user_agent",
+    "params": "dateRange=28d&format=json&limit=50",
+    "retrieved": "2026-12-20",
+    "sha256": "6f97669bde868f2051bda87bc222a4e7644065b8309e9056e6394195cadea6c3"
+  },
+  "mintlify": {
+    "repo": "mintlify/agent-traffic",
+    "commit": "ee1bc00a8c11086c5ddd853f871b8434f8531d0c",
+    "file": "data/agents.json",
+    "sha256": "64bb2b241797d3645f210541fc5d46777af6759a383d9033e8cacf59fdf91800",
+    "retrieved": "2026-12-20"
+  }
+}
