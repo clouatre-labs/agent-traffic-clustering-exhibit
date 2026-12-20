@@ -1,0 +1,78 @@
+{
+  "mintlify": {
+    "k_star": 5,
+    "silhouette_curve": {
+      "2": 0.10429281995023902,
+      "3": 0.10435382913551923,
+      "4": 0.06688378057304709,
+      "5": 0.10487701937289427,
+      "6": 0.07812202960002958,
+      "7": 0.0889783951463452,
+      "8": 0.09161867851898808,
+      "9": 0.08441886834935551,
+      "10": 0.088048769016614,
+      "11": 0.07622963907844084,
+      "12": 0.06292525932045753
+    },
+    "primary": {
+      "kmeans": {
+        "ari": 0.03974346735190397,
+        "permutation_p": 0.0012998700129987,
+        "significant": true
+      },
+      "dbscan": {
+        "ari": 0.0007438122734830925,
+        "permutation_p": 0.45915408459154083,
+        "significant": false
+      },
+      "ward": {
+        "ari": 0.04489502478022834,
+        "permutation_p": 0.00019998000199980003,
+        "significant": true
+      }
+    },
+    "sensitivity_secondary": null,
+    "dbscan": {
+      "eps": 1.263894,
+      "min_samples": 2
+    }
+  },
+  "radar": {
+    "k_star": 2,
+    "silhouette_curve": {
+      "2": 0.0,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 0.0,
+      "7": 0.0,
+      "8": 0.0
+    },
+    "primary": {
+      "kmeans": {
+        "ari": 0.0,
+        "permutation_p": 1.0,
+        "significant": false
+      },
+      "dbscan": {
+        "ari": 0.0,
+        "permutation_p": 1.0,
+        "significant": false
+      },
+      "ward": {
+        "ari": 0.0,
+        "permutation_p": 1.0,
+        "significant": false
+      }
+    },
+    "sensitivity_secondary": {
+      "kmeans": 0.0,
+      "dbscan": 0.0,
+      "ward": 0.0
+    },
+    "dbscan": {
+      "eps": 1.414214,
+      "min_samples": 2
+    }
+  }
+}

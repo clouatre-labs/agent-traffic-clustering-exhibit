@@ -1,0 +1,310 @@
+{
+  "schema_version": "1.0.0",
+  "corpus": "mintlify",
+  "source": {
+    "url": "https://raw.githubusercontent.com/mintlify/agent-traffic/ee1bc00a8c11086c5ddd853f871b8434f8531d0c/data/agents.json",
+    "retrieved": "2026-12-20",
+    "sha256": "64bb2b241797d3645f210541fc5d46777af6759a383d9033e8cacf59fdf91800"
+  },
+  "records": [
+    {
+      "record_id": "mintlify:claude-code",
+      "user_agent_token_bag": {
+        "claude-user": 2,
+        "claude-code/<": 2,
+        "https": 1,
+        "support.anthropic.com/": 1,
+        "cli": 1,
+        "claude-code/": 2,
+        "version>": 2,
+        "d.": 2
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Anthropic",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:chatgpt-agent",
+      "user_agent_token_bag": {
+        "chatgpt": 1,
+        "agent": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": true
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "OpenAI",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:grok-agent",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "compatible": 1,
+        "grok-agent/<": 1,
+        "https": 1,
+        "x.ai": 1,
+        "bgrok-agent/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "xAI",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:qoder",
+      "user_agent_token_bag": {
+        "qodercli/<": 1,
+        "https": 2,
+        "qoder.com": 1,
+        "qoderclicn/<": 1,
+        "qoder.cn": 1,
+        "qodercli": 1,
+        "cn": 1,
+        "version>": 1,
+        "d.": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Alibaba",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:amzn-user",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "amzn-user/<": 1,
+        "chrome/w.x.y.z": 1,
+        "safari/<": 1,
+        "bamzn-user/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Amazon",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:cohere-ai",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "compatible": 1,
+        "cohere-ai": 1,
+        "https": 1,
+        "cohere.com/crawler": 1,
+        "bcohere-ai": 1,
+        "b": 2,
+        "bcohere-training-data-crawler": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Cohere",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:shapbot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "shapbot/<": 1,
+        "bshapbot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Shap",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:ai2bot",
+      "user_agent_token_bag": {
+        "mozilla/<": 2,
+        "compatible": 2,
+        "ai<": 2,
+        "bot": 2,
+        "https": 2,
+        "www.allenai.org/crawler": 2,
+        "bot-dolma": 1,
+        "bai<": 1,
+        "dolma": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Allen Institute for AI",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:linkupbot",
+      "user_agent_token_bag": {
+        "linkupbot/<": 1,
+        "linkupbot": 1,
+        "for": 1,
+        "web": 1,
+        "indexing": 1,
+        "https": 1,
+        "linkup.so/bot": 1,
+        "bot": 1,
+        "linkup.so": 1,
+        "blinkupbot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Linkup",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:googlebot",
+      "user_agent_token_bag": {
+        "mozilla/<": 2,
+        "applewebkit/<": 2,
+        "khtml": 2,
+        "like": 3,
+        "gecko": 2,
+        "compatible": 2,
+        "googlebot/<": 1,
+        "http": 2,
+        "www.google.com/bot.html": 2,
+        "chrome/<": 1,
+        "safari/<": 2,
+        "iphone": 2,
+        "cpu": 1,
+        "os": 2,
+        "<V>": 2,
+        "mac": 1,
+        "x": 1,
+        "version/<": 1,
+        "mobile/<": 1,
+        "a<": 1,
+        "e": 1,
+        "googlebot-mobile/<": 1,
+        "bgooglebot": 1,
+        "image": 1,
+        "video": 1,
+        "news": 1,
+        "mobile": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Google",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:petalbot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "linux": 1,
+        "android": 1,
+        "<V>": 1,
+        "applewebkit/<": 1,
+        "html": 1,
+        "like": 1,
+        "gecko": 1,
+        "mobile": 1,
+        "safari/<": 1,
+        "compatible": 1,
+        "petalbot": 1,
+        "https": 1,
+        "webmaster.petalsearch.com/site/petalbot": 1,
+        "bpetalbot": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Huawei",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:algolia-crawler",
+      "user_agent_token_bag": {
+        "algolia": 1,
+        "crawler/v<": 1,
+        "balgolia": 1,
+        "crawler": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Algolia",
+      "cadence": null
+    }
+  ]
+}

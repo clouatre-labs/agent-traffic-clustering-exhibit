@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0.0",
+  "corpus": "radar",
+  "source": {
+    "url": "https://api.cloudflare.com/client/v4/radar/ai/bots/summary/user_agent",
+    "retrieved": "2026-12-20",
+    "sha256": "6f97669bde868f2051bda87bc222a4e7644065b8309e9056e6394195cadea6c3"
+  },
+  "records": [
+    {
+      "record_id": "radar:googlebot",
+      "user_agent_token_bag": {
+        "googlebot": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "radar:ai-bots-summary-user-agent@28d",
+      "operator_label": "Googlebot",
+      "cadence": {
+        "records_per_day_p50": 700.4679637142857,
+        "records_per_day_p90": 707.8682482285714,
+        "records_per_day_p99": 708.6615555942857
+      }
+    },
+    {
+      "record_id": "radar:claudebot",
+      "user_agent_token_bag": {
+        "claudebot": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "radar:ai-bots-summary-user-agent@28d",
+      "operator_label": "ClaudeBot",
+      "cadence": {
+        "records_per_day_p50": 253.69606221428575,
+        "records_per_day_p90": 270.5619458142857,
+        "records_per_day_p99": 276.0814547957143
+      }
+    },
+    {
+      "record_id": "radar:bingbot",
+      "user_agent_token_bag": {
+        "bingbot": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "radar:ai-bots-summary-user-agent@28d",
+      "operator_label": "Bingbot",
+      "cadence": {
+        "records_per_day_p50": 215.73064957142856,
+        "records_per_day_p90": 245.70112375714285,
+        "records_per_day_p99": 253.40285018999998
+      }
+    },
+    {
+      "record_id": "radar:gptbot",
+      "user_agent_token_bag": {
+        "gptbot": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "radar:ai-bots-summary-user-agent@28d",
+      "operator_label": "GPTBot",
+      "cadence": {
+        "records_per_day_p50": 214.75586349999998,
+        "records_per_day_p90": 217.73798922857145,
+        "records_per_day_p99": 218.67425002285717
+      }
+    },
+    {
+      "record_id": "radar:shapbot",
+      "user_agent_token_bag": {
+        "shapbot": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "radar:ai-bots-summary-user-agent@28d",
+      "operator_label": "ShapBot",
+      "cadence": {
+        "records_per_day_p50": 189.57585535714287,
+        "records_per_day_p90": 234.75359922857143,
+        "records_per_day_p99": 247.78930483714282
+      }
+    },
+    {
+      "record_id": "radar:meta-externalagent",
+      "user_agent_token_bag": {
+        "meta-externalagent": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "radar:ai-bots-summary-user-agent@28d",
+      "operator_label": "Meta-ExternalAgent",
+      "cadence": {
+        "records_per_day_p50": 184.65618935714286,
+        "records_per_day_p90": 188.16875972857144,
+        "records_per_day_p99": 188.58823068714287
+      }
+    },
+    {
+      "record_id": "radar:applebot",
+      "user_agent_token_bag": {
+        "applebot": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "radar:ai-bots-summary-user-agent@28d",
+      "operator_label": "Applebot",
+      "cadence": {
+        "records_per_day_p50": 177.07261042857144,
+        "records_per_day_p90": 188.19234945714288,
+        "records_per_day_p99": 190.30492148857144
+      }
+    },
+    {
+      "record_id": "radar:oai-searchbot",
+      "user_agent_token_bag": {
+        "oai-searchbot": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "radar:ai-bots-summary-user-agent@28d",
+      "operator_label": "OAI-SearchBot",
+      "cadence": {
+        "records_per_day_p50": 148.02089785714287,
+        "records_per_day_p90": 159.94603358571428,
+        "records_per_day_p99": 162.51872060142856
+      }
+    },
+    {
+      "record_id": "radar:amazonbot",
+      "user_agent_token_bag": {
+        "amazonbot": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "radar:ai-bots-summary-user-agent@28d",
+      "operator_label": "Amazonbot",
+      "cadence": {
+        "records_per_day_p50": 82.44717678571429,
+        "records_per_day_p90": 87.12291684285715,
+        "records_per_day_p99": 88.86353768428572
+      }
+    }
+  ]
+}

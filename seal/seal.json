@@ -1,0 +1,31 @@
+{
+  "allowlist_top5_user_agents": [
+    "Googlebot",
+    "Bingbot",
+    "ClaudeBot",
+    "GPTBot",
+    "Meta-ExternalAgent"
+  ],
+  "allowlist_source": "top-5 by request share in seal/artifacts/radar_summary.json",
+  "dbscan": {
+    "mintlify": {
+      "eps": 1.263894,
+      "min_samples": 2
+    },
+    "radar": {
+      "eps": 1.414214,
+      "min_samples": 2
+    }
+  },
+  "k_range": [
+    2,
+    12
+  ],
+  "permutation_null": {
+    "n": 10000,
+    "alpha": 0.05,
+    "seed": 0
+  },
+  "sealed_at": "2026-12-20",
+  "note": "Parameters recorded at seal time from pilot distance-distribution quantiles; never re-derived."
+}

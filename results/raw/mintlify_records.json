@@ -1,0 +1,2512 @@
+{
+  "schema_version": "1.0.0",
+  "corpus": "mintlify",
+  "source": {
+    "url": "https://raw.githubusercontent.com/mintlify/agent-traffic/ee1bc00a8c11086c5ddd853f871b8434f8531d0c/data/agents.json",
+    "retrieved": "2026-12-20",
+    "sha256": "64bb2b241797d3645f210541fc5d46777af6759a383d9033e8cacf59fdf91800"
+  },
+  "records": [
+    {
+      "record_id": "mintlify:claude-code",
+      "user_agent_token_bag": {
+        "claude-user": 2,
+        "claude-code/<": 2,
+        "https": 1,
+        "support.anthropic.com/": 1,
+        "cli": 1,
+        "claude-code/": 2,
+        "version>": 2,
+        "d.": 2
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Anthropic",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:github-copilot",
+      "user_agent_token_bag": {
+        "githubcopilotruntime-webfetch": 1,
+        "bgithubcopilot": 1,
+        "w-": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "GitHub",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:opencode",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "opencode-user/<": 1,
+        "https": 1,
+        "opencode.ai": 1,
+        "opencode-smartfetch/<": 1,
+        "bopencode-user/": 1,
+        "opencode": 1
+      },
+      "header_bits": {
+        "accept": true,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": true
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "SST",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:gemini-cli",
+      "user_agent_token_bag": {
+        "googleagent-urlcontext": 1,
+        "bgoogleagent-urlcontext": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Google",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:antigravity",
+      "user_agent_token_bag": {
+        "google-jetski-antigravity": 1,
+        "bgoogle-jetski-antigravity": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Google",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:zcode",
+      "user_agent_token_bag": {
+        "zcode-webfetch/<": 1,
+        "https": 1,
+        "zcode.ai": 1,
+        "coding-agent-cli": 1,
+        "bzcode-webfetch/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "ZCode",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:deepseek-harness",
+      "user_agent_token_bag": {
+        "deepseek-harness/<": 1,
+        "https": 1,
+        "github.com/deepseek-ai": 1,
+        "deepseek-harness/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "DeepSeek",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:chatgpt-user",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "chatgpt-user/<": 1,
+        "https": 1,
+        "openai.com/bot": 1,
+        "bchatgpt-user/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "OpenAI",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:chatgpt-agent",
+      "user_agent_token_bag": {
+        "chatgpt": 1,
+        "agent": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": true
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "OpenAI",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:claude-user",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 2,
+        "claude-user/<": 1,
+        "claude-user": 3,
+        "anthropic.com": 2,
+        "claude-web/<": 1,
+        "web": 1,
+        "crawler": 1,
+        "https": 1,
+        "www.anthropic.com/": 1,
+        "bots": 1,
+        "claude-user/": 1,
+        "bclaude-web": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Anthropic",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:perplexity-user",
+      "user_agent_token_bag": {
+        "mozilla/<": 2,
+        "applewebkit/<": 2,
+        "khtml": 2,
+        "like": 2,
+        "gecko": 2,
+        "compatible": 2,
+        "perplexity-user/<": 1,
+        "https": 2,
+        "perplexity.ai/perplexity-user": 1,
+        "perplexityuser/<": 1,
+        "perplexity.ai": 1,
+        "bperplexity-user/": 1,
+        "bperplexityuser/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Perplexity",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:mistralai-user",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "mistralai-user/<": 1,
+        "https": 1,
+        "docs.mistral.ai/robots": 1,
+        "bmistralai-user/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Mistral",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:duckassistbot",
+      "user_agent_token_bag": {
+        "duckassistbot/<": 1,
+        "http": 1,
+        "duckduckgo.com/duckassistbot.html": 1,
+        "bduckassistbot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": true
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "DuckDuckGo",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:google-notebooklm",
+      "user_agent_token_bag": {
+        "google-notebooklm": 2,
+        "mozilla/<": 1,
+        "compatible": 1,
+        "https": 1,
+        "notebooklm.google.com/": 1,
+        "bgoogle-notebooklm": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Google",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:google-agent",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "x<": 2,
+        "linux": 1,
+        "<V>": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "google-agent": 1,
+        "https": 1,
+        "developers.google.com/crawling/docs/crawlers-fetchers/google-agent": 1,
+        "chrome/<": 1,
+        "safari/<": 1,
+        "bgoogle-agent": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": true
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Google",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:exa-user",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "compatible": 1,
+        "exauser/<": 1,
+        "https": 1,
+        "crawler.exa.ai/exauser": 1,
+        "bexauser/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": true
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Exa",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:grok-agent",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "compatible": 1,
+        "grok-agent/<": 1,
+        "https": 1,
+        "x.ai": 1,
+        "bgrok-agent/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "xAI",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:meta-externalfetcher",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "compatible": 1,
+        "meta-externalfetcher/<": 1,
+        "https": 1,
+        "developers.facebook.com/docs/sharing/webmasters/crawler": 1,
+        "bmeta-externalfetcher/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Meta",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:amazon-quick",
+      "user_agent_token_bag": {
+        "amazon-quick-on-behalf-of-<": 1,
+        "a<": 1,
+        "b<": 1,
+        "c<": 1,
+        "d": 1,
+        "amazon-quick-on-behalf-of-": 1,
+        "tenant>": 1,
+        "w-": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Amazon",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:amazon-agentcore-browser",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "x<": 2,
+        "linux": 1,
+        "<V>": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "chrome/<": 1,
+        "amazon-bedrock-agentcore-browser/<": 1,
+        "chromium": 1,
+        "https": 1,
+        "docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-tool.html": 1,
+        "bamazon-bedrock-agentcore-browser": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Amazon",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:minimax-agent",
+      "user_agent_token_bag": {
+        "minimaxagent": 2,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": true
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "MiniMax",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:browserbase",
+      "user_agent_token_bag": {
+        "browserbase": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": true
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Browserbase",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:manus",
+      "user_agent_token_bag": {
+        "manus": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": true
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Manus",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:cursor",
+      "user_agent_token_bag": {
+        "cursor/<": 2,
+        "darwin": 1,
+        "arm<": 1,
+        "mozilla/<": 1,
+        "macintosh": 1,
+        "intel": 1,
+        "mac": 1,
+        "os": 1,
+        "x": 1,
+        "<V>": 3,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "chrome/<": 1,
+        "electron/<": 1,
+        "safari/<": 1,
+        "cursor/": 1,
+        "version>": 2,
+        "d.": 3,
+        "bcursor/": 1,
+        "chrome/": 1,
+        "electron/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Anysphere",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:qoder",
+      "user_agent_token_bag": {
+        "qodercli/<": 1,
+        "https": 2,
+        "qoder.com": 1,
+        "qoderclicn/<": 1,
+        "qoder.cn": 1,
+        "qodercli": 1,
+        "cn": 1,
+        "version>": 1,
+        "d.": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Alibaba",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:kiro",
+      "user_agent_token_bag": {
+        "kiroserver/<": 1,
+        "kiroserver/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Amazon",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:augment",
+      "user_agent_token_bag": {
+        "augment-webfetch/<": 1,
+        "augment-webfetch/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Augment Code",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:qwen-code",
+      "user_agent_token_bag": {
+        "qwencode/<": 3,
+        "linux": 1,
+        "x<": 2,
+        "darwin": 1,
+        "arm<": 1,
+        "win<": 1,
+        "qwencode/": 1,
+        "version>": 1,
+        "d.": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Alibaba",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:shap-user",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "shap-user/<": 1,
+        "bshap-user/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Shap",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:kimi-user",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "kimi-user/<": 1,
+        "https": 1,
+        "www.kimi.com/policies/kimi-crawlers": 1,
+        "bkimi-user/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Moonshot AI",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:liner-user",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "liner-user/<": 1,
+        "https": 1,
+        "liner-user.liner.com/docs/liner-user": 1,
+        "bliner-user/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Liner",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:gemini-deep-research",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "gemini-deep-research": 1,
+        "https": 1,
+        "gemini.google/overview/deep-research/": 1,
+        "chrome/<": 1,
+        "safari/<": 1,
+        "bgemini-deep-research": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Google",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:amzn-user",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "amzn-user/<": 1,
+        "chrome/w.x.y.z": 1,
+        "safari/<": 1,
+        "bamzn-user/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Amazon",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:kagi-fetcher",
+      "user_agent_token_bag": {
+        "kagi-fetcher/<": 1,
+        "kagi-fetcher": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Kagi",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:tabstack",
+      "user_agent_token_bag": {
+        "mozilla-tabstack/<": 1,
+        "https": 1,
+        "tabstack.ai": 1,
+        "mozilla-tabstack/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Mozilla",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:gptbot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "gptbot/<": 1,
+        "https": 1,
+        "openai.com/gptbot": 1,
+        "bgptbot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "OpenAI",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:claudebot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "claudebot/<": 1,
+        "claudebot": 2,
+        "anthropic.com": 1,
+        "anthropic-ai": 2,
+        "bclaudebot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Anthropic",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:meta-externalagent",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "windows": 1,
+        "nt": 1,
+        "<V>": 1,
+        "win<": 1,
+        "x<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "chrome/<": 1,
+        "safari/<": 1,
+        "compatible": 1,
+        "meta-externalagent/<": 1,
+        "https": 1,
+        "developers.facebook.com/docs/sharing/webmasters/crawler": 1,
+        "bmeta-externalagent/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Meta",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:bytespider",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "linux": 1,
+        "android": 1,
+        "<V>": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "mobile": 1,
+        "safari/<": 1,
+        "compatible": 1,
+        "bytespider": 1,
+        "spider-feedback": 1,
+        "bytedance.com": 1,
+        "bbytespider": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "ByteDance",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:ccbot",
+      "user_agent_token_bag": {
+        "ccbot/<": 1,
+        "https": 1,
+        "commoncrawl.org/faq/": 1,
+        "bccbot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Common Crawl",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:cohere-ai",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "compatible": 1,
+        "cohere-ai": 1,
+        "https": 1,
+        "cohere.com/crawler": 1,
+        "bcohere-ai": 1,
+        "b": 2,
+        "bcohere-training-data-crawler": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Cohere",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:amazonbot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "amazonbot/<": 1,
+        "https": 1,
+        "developer.amazon.com/support/amazonbot": 1,
+        "chrome/<": 1,
+        "safari/<": 1,
+        "bamazonbot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Amazon",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:googleother",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "googleother": 1,
+        "chrome/<": 1,
+        "safari/<": 1,
+        "bgoogleother": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Google",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:elevenlabs-crawler",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "compatible": 1,
+        "elevenlabscrawler/<": 1,
+        "https": 1,
+        "elevenlabs.io/docs/bots": 1,
+        "belevenlabscrawler/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "ElevenLabs",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:oai-searchbot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "oai-searchbot/<": 1,
+        "https": 1,
+        "openai.com/searchbot": 1,
+        "boai-searchbot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "OpenAI",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:claude-searchbot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "claude-searchbot/<": 1,
+        "searchbot": 1,
+        "anthropic.com": 1,
+        "bclaude-searchbot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Anthropic",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:perplexitybot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "perplexitybot/<": 1,
+        "https": 1,
+        "perplexity.ai/perplexitybot": 1,
+        "bperplexitybot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Perplexity",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:exa-searchbot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "compatible": 1,
+        "exasearchbot/<": 1,
+        "https": 1,
+        "crawler.exa.ai/": 1,
+        "bexasearchbot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": true
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Exa",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:shapbot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "shapbot/<": 1,
+        "bshapbot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Shap",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:youbot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "youbot/<": 1,
+        "https": 1,
+        "docs.you.com/youbot": 1,
+        "env": 1,
+        "prod": 1,
+        "chrome/<": 1,
+        "safari/<": 1,
+        "byoubot": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": true
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "You.com",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:amazon-bedrock-kb",
+      "user_agent_token_bag": {
+        "amazon-bedrock-knowledgebase-on-behalf-of-<": 1,
+        "a<": 1,
+        "b<": 1,
+        "c<": 1,
+        "d": 1,
+        "amazon-bedrock-knowledgebase-on-behalf-of-": 1,
+        "tenant>": 1,
+        "w-": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Amazon",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:amazon-kendra",
+      "user_agent_token_bag": {
+        "amazon-kendra": 2,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Amazon",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:google-cloudvertexbot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "linux": 1,
+        "android": 1,
+        "<V>": 2,
+        "nexus": 1,
+        "x": 1,
+        "build/mmb<": 1,
+        "p": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "chrome/<": 1,
+        "mobile": 1,
+        "safari/<": 1,
+        "compatible": 1,
+        "google-cloudvertexbot": 1,
+        "https": 1,
+        "cloud.google.com/enterprise-search": 1,
+        "bgoogle-cloudvertexbot": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Google",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:kimibot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "kimibot/<": 1,
+        "https": 1,
+        "www.kimi.com/policies/kimi-crawlers": 1,
+        "bkimibot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Moonshot AI",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:mistralai-training",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "mistralai-training/<": 1,
+        "https": 1,
+        "docs.mistral.ai/robots": 1,
+        "bmistralai-training/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Mistral",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:facebookbot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "compatible": 1,
+        "facebookbot/<": 1,
+        "https": 1,
+        "developers.facebook.com/docs/sharing/webmasters/facebookbot/": 1,
+        "bfacebookbot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Meta",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:ai2bot",
+      "user_agent_token_bag": {
+        "mozilla/<": 2,
+        "compatible": 2,
+        "ai<": 2,
+        "bot": 2,
+        "https": 2,
+        "www.allenai.org/crawler": 2,
+        "bot-dolma": 1,
+        "bai<": 1,
+        "dolma": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Allen Institute for AI",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:clueweb",
+      "user_agent_token_bag": {
+        "clueweb-crawler/<": 1,
+        "https": 1,
+        "boston.lti.cs.cmu.edu/cmu-clueweb-crawler/": 1,
+        "mailto": 1,
+        "cmu-clueweb-crawler": 1,
+        "andrew.cmu.edu": 1,
+        "clueweb-crawler/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Carnegie Mellon University",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:training-datasets",
+      "user_agent_token_bag": {
+        "mozilla/<": 6,
+        "compatible": 5,
+        "timpibot/<": 1,
+        "http": 3,
+        "www.timpi.io": 1,
+        "icc-crawler/<": 1,
+        "mozilla-compatible": 1,
+        "ucri.nict.go.jp/en/icccrawler.html": 1,
+        "windows": 2,
+        "u": 1,
+        "nt": 1,
+        "<V>": 5,
+        "en-us": 1,
+        "rv": 2,
+        "gecko/<": 2,
+        "firefox/<": 2,
+        "net": 1,
+        "clr": 1,
+        "diffbot/<": 1,
+        "www.diffbot.com": 1,
+        "x<": 2,
+        "ubuntu": 1,
+        "linux": 1,
+        "img<": 2,
+        "downloader": 2,
+        "https": 3,
+        "github.com/rom<": 1,
+        "dataset": 2,
+        "laion-huggingface-processor": 1,
+        "laion.ai/": 1,
+        "imagesiftbot": 1,
+        "imagesift.com": 1,
+        "sbintuitionsbot/<": 1,
+        "www.sbintuitions.co.jp/bot/": 1,
+        "btimpibot/": 1,
+        "icc-crawler/": 1,
+        "bvelenpublicwebcrawler": 1,
+        "b": 5,
+        "bdiffbot/": 1,
+        "bimg<": 1,
+        "blaion-huggingface-processor": 1,
+        "webzio-extended": 1,
+        "bimagesiftbot": 1,
+        "bsbintuitionsbot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Various",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:kimi-searchbot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "kimi-searchbot/<": 1,
+        "https": 1,
+        "www.kimi.com/policies/kimi-crawlers": 1,
+        "bkimi-searchbot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Moonshot AI",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:mistralai-index",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "mistralai-index/<": 1,
+        "https": 1,
+        "docs.mistral.ai/robots": 1,
+        "bmistralai-index/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Mistral",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:linerbot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "linerbot/<": 1,
+        "https": 1,
+        "liner-bot.liner.com/docs/liner-bot": 1,
+        "blinerbot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Liner",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:amzn-searchbot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "amzn-searchbot/<": 1,
+        "chrome/<": 1,
+        "safari/<": 1,
+        "bamzn-searchbot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Amazon",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:phindbot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "compatible": 1,
+        "phindbot": 1,
+        "https": 1,
+        "www.phind.com/": 1,
+        "bphindbot": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Phind",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:linkupbot",
+      "user_agent_token_bag": {
+        "linkupbot/<": 1,
+        "linkupbot": 1,
+        "for": 1,
+        "web": 1,
+        "indexing": 1,
+        "https": 1,
+        "linkup.so/bot": 1,
+        "bot": 1,
+        "linkup.so": 1,
+        "blinkupbot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Linkup",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:tavilybot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "compatible": 1,
+        "tavilybot": 1,
+        "https": 1,
+        "tavily.com/": 1,
+        "btavilybot": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Tavily",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:context7",
+      "user_agent_token_bag": {
+        "context<": 3,
+        "crawler/<": 1,
+        "https": 1,
+        "com/crawler": 1,
+        "crawler/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Upstash",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:firecrawl",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "compatible": 1,
+        "firecrawlagent": 1,
+        "https": 1,
+        "firecrawl.dev/": 1,
+        "bfirecrawlagent": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Firecrawl",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:cloudflare-ai-search",
+      "user_agent_token_bag": {
+        "cloudflare-autorag": 1,
+        "https": 1,
+        "developers.cloudflare.com/autorag": 1,
+        "autorag": 2,
+        "cloudflare.com": 1,
+        "cloudflare-ai-search": 1,
+        "cloudflare-": 1,
+        "ai-search": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Cloudflare",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:azure-ai-searchbot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "azureai-searchbot/<": 1,
+        "bazureai-searchbot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Microsoft",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:amazon-qbusiness",
+      "user_agent_token_bag": {
+        "amazon-qbusiness": 2,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Amazon",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:atlassian-bot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "compatible": 1,
+        "atlassian-bot": 1,
+        "https": 1,
+        "www.atlassian.com/": 1,
+        "batlassian-bot": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Atlassian",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:googlebot",
+      "user_agent_token_bag": {
+        "mozilla/<": 2,
+        "applewebkit/<": 2,
+        "khtml": 2,
+        "like": 3,
+        "gecko": 2,
+        "compatible": 2,
+        "googlebot/<": 1,
+        "http": 2,
+        "www.google.com/bot.html": 2,
+        "chrome/<": 1,
+        "safari/<": 2,
+        "iphone": 2,
+        "cpu": 1,
+        "os": 2,
+        "<V>": 2,
+        "mac": 1,
+        "x": 1,
+        "version/<": 1,
+        "mobile/<": 1,
+        "a<": 1,
+        "e": 1,
+        "googlebot-mobile/<": 1,
+        "bgooglebot": 1,
+        "image": 1,
+        "video": 1,
+        "news": 1,
+        "mobile": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Google",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:bingbot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "bingbot/<": 1,
+        "http": 1,
+        "www.bing.com/bingbot.htm": 1,
+        "chrome/<": 1,
+        "safari/<": 1,
+        "bbingbot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Microsoft",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:applebot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "macintosh": 1,
+        "intel": 1,
+        "mac": 1,
+        "os": 1,
+        "x": 1,
+        "<V>": 3,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "version/<": 1,
+        "safari/<": 1,
+        "applebot/<": 1,
+        "http": 1,
+        "www.apple.com/go/applebot": 1,
+        "bapplebot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Apple",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:duckduckbot",
+      "user_agent_token_bag": {
+        "duckduckbot/<": 1,
+        "http": 1,
+        "duckduckgo.com/duckduckbot.html": 1,
+        "bduckduckbot": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "DuckDuckGo",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:yandexbot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "compatible": 1,
+        "yandexbot/<": 1,
+        "http": 1,
+        "yandex.com/bots": 1,
+        "byandex": 1,
+        "bot": 1,
+        "mobilebot": 1,
+        "images": 1,
+        "news": 1,
+        "webmaster": 1,
+        "accessibilitybot": 1,
+        "renderresourcesbot": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Yandex",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:baiduspider",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "compatible": 1,
+        "baiduspider-render/<": 1,
+        "http": 1,
+        "www.baidu.com/search/spider.html": 1,
+        "bbaiduspider": 1,
+        "render": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Baidu",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:yisouspider",
+      "user_agent_token_bag": {
+        "yisouspider": 1,
+        "mozilla/<": 1,
+        "iphone": 2,
+        "cpu": 1,
+        "os": 2,
+        "<V>": 2,
+        "like": 2,
+        "mac": 1,
+        "x": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "gecko": 1,
+        "version/<": 1,
+        "mobile/<": 1,
+        "e<": 1,
+        "yisouspider/<": 1,
+        "safari/<": 1,
+        "byisouspider": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Alibaba (Shenma)",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:sogou",
+      "user_agent_token_bag": {
+        "sogou": 1,
+        "web": 2,
+        "spider/<": 1,
+        "http": 1,
+        "www.sogou.com/docs/help/webmasters.htm": 1,
+        "<V>": 1,
+        "bsogou": 1,
+        "spider/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Sogou",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:petalbot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "linux": 1,
+        "android": 1,
+        "<V>": 1,
+        "applewebkit/<": 1,
+        "html": 1,
+        "like": 1,
+        "gecko": 1,
+        "mobile": 1,
+        "safari/<": 1,
+        "compatible": 1,
+        "petalbot": 1,
+        "https": 1,
+        "webmaster.petalsearch.com/site/petalbot": 1,
+        "bpetalbot": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Huawei",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:meta-webindexer",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "windows": 1,
+        "nt": 1,
+        "<V>": 1,
+        "win<": 1,
+        "x<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "chrome/<": 1,
+        "safari/<": 1,
+        "compatible": 1,
+        "meta-webindexer/<": 1,
+        "https": 1,
+        "developers.facebook.com/docs/sharing/webmasters/crawler": 1,
+        "bmeta-webindexer/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Meta",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:seznambot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "compatible": 1,
+        "seznambot/<": 1,
+        "https": 1,
+        "o-seznam.cz/napoveda/vyhledavani/en/seznambot-crawler/": 1,
+        "bseznambot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Seznam",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:coveobot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "compatible": 1,
+        "coveobot/<": 1,
+        "http": 1,
+        "www.coveo.com/bot.html": 1,
+        "bcoveobot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Coveo",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:google-inspectiontool",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "compatible": 1,
+        "google-inspectiontool/<": 1,
+        "bgoogle-inspectiontool/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Google",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:tiktokspider",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "linux": 1,
+        "android": 1,
+        "<V>": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "mobile": 1,
+        "safari/<": 1,
+        "compatible": 1,
+        "tiktokspider": 1,
+        "ttspider-feedback": 1,
+        "tiktok.com": 1,
+        "btiktokspider": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "ByteDance",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:coccoc",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "compatible": 1,
+        "coccoc/<": 2,
+        "http": 2,
+        "help.coccoc.com/searchengine": 1,
+        "help.coccoc.com/": 1,
+        "b": 1,
+        "image": 1,
+        "coccoc/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "C\u1ed1c C\u1ed1c",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:ibou",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "compatible": 1,
+        "ibou-search/<": 1,
+        "https": 1,
+        "ibou.com/crawlers.html": 1,
+        "bibou-search/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "ibou",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:algolia-crawler",
+      "user_agent_token_bag": {
+        "algolia": 1,
+        "crawler/v<": 1,
+        "balgolia": 1,
+        "crawler": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Algolia",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:ahrefsbot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "compatible": 1,
+        "ahrefsbot/<": 1,
+        "http": 1,
+        "ahrefs.com/robot/": 1,
+        "bahrefs": 1,
+        "bot": 1,
+        "siteaudit": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Ahrefs",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:semrushbot",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "compatible": 1,
+        "semrushbot/<": 1,
+        "bl": 1,
+        "http": 1,
+        "www.semrush.com/bot.html": 1,
+        "bsemrushbot": 1,
+        "b": 1,
+        "bsiteauditbot/": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Semrush",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:seo-crawlers",
+      "user_agent_token_bag": {
+        "mozilla/<": 1,
+        "compatible": 1,
+        "barkrowler/<": 1,
+        "https": 1,
+        "babbar.tech/crawler": 1,
+        "screaming": 1,
+        "frog": 2,
+        "seo": 2,
+        "spider/<": 1,
+        "bbarkrowler/": 1,
+        "bscreaming": 1,
+        "spider/": 1,
+        "bdataforseobot/": 1,
+        "bserankingbacklinksbot": 1,
+        "b": 2,
+        "bmj<": 1,
+        "bot/": 1,
+        "bdotbot/": 1,
+        "bblexbot/": 1,
+        "bserpstatbot/": 1,
+        "bhubspot": 1,
+        "crawler": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Various",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:link-previews",
+      "user_agent_token_bag": {
+        "facebookexternalhit/<": 1,
+        "http": 2,
+        "www.facebook.com/externalhit_uatext.php": 1,
+        "slackbot-linkexpanding": 1,
+        "<V>": 5,
+        "https": 2,
+        "api.slack.com/robots": 1,
+        "linkedinbot/<": 1,
+        "compatible": 2,
+        "mozilla/<": 5,
+        "apache-httpclient": 1,
+        "www.linkedin.com": 1,
+        "discordbot/<": 1,
+        "discordapp.com": 1,
+        "facebot/<": 1,
+        "windows": 2,
+        "nt": 2,
+        "wow<": 2,
+        "trident/<": 1,
+        "rv": 1,
+        "bingpreview/<": 1,
+        "b": 7,
+        "like": 2,
+        "gecko": 2,
+        "skypeuripreview": 1,
+        "preview/<": 1,
+        "x<": 2,
+        "linux": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "google": 1,
+        "web": 2,
+        "preview": 2,
+        "chrome/<": 1,
+        "safari/<": 1,
+        "bfacebookexternalhit/": 1,
+        "bslackbot-linkexpanding": 1,
+        "btwitterbot/": 1,
+        "bdiscordbot/": 1,
+        "blinkedinbot/": 1,
+        "btelegrambot": 1,
+        "bwhatsapp": 1,
+        "facebot/": 1,
+        "bbingpreview/": 1,
+        "bskypeuripreview": 1,
+        "bgooglemessages/": 1,
+        "bgoogleimageproxy": 1,
+        "bgoogle": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Various",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:ad-verification",
+      "user_agent_token_bag": {
+        "meta-externalads/<": 1,
+        "https": 2,
+        "developers.facebook.com/docs/sharing/webmasters/crawler": 1,
+        "mozilla/<": 2,
+        "x<": 2,
+        "linux": 1,
+        "<V>": 1,
+        "applewebkit/<": 2,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "chrome/<": 2,
+        "safari/<": 2,
+        "compatible": 1,
+        "oai-adsbot/<": 1,
+        "openai.com/adsbot": 1,
+        "mediapartners-google": 2,
+        "google-display-ads-bot": 2,
+        "google-ads-conversions": 1,
+        "badsbot-google": 1,
+        "mobile": 1,
+        "b": 5,
+        "bmeta-externalads/": 1,
+        "boai-adsbot/": 1,
+        "bgoogle-adwords": 1,
+        "bgoogle-ads-conversions": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Various",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:monitors",
+      "user_agent_token_bag": {
+        "lychee/<": 1,
+        "consul": 2,
+        "health": 2,
+        "check": 2,
+        "mozilla/<": 4,
+        "compatible": 1,
+        "google-site-verification/<": 1,
+        "x<": 4,
+        "linux": 2,
+        "<V>": 5,
+        "applewebkit/<": 3,
+        "khtml": 3,
+        "like": 3,
+        "gecko": 3,
+        "google": 1,
+        "search": 2,
+        "console": 2,
+        "chrome/<": 3,
+        "safari/<": 3,
+        "macintosh": 1,
+        "intel": 1,
+        "mac": 1,
+        "os": 1,
+        "x": 1,
+        "cloudflareobservatory/<": 1,
+        "catchpoint": 1,
+        "lychee/": 1,
+        "buptimerobot/": 1,
+        "bpingdom": 1,
+        "b": 8,
+        "bstatuscake": 1,
+        "bchecklyhq": 1,
+        "bdatadog/synthetics": 1,
+        "bgoogle-site-verification/": 1,
+        "bgoogle": 2,
+        "page": 1,
+        "speed": 1,
+        "insights": 1,
+        "bgoogle-structured-data-testing-tool": 1,
+        "bcloudflareobservatory/": 1,
+        "bcatchpoint": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Various",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:security-scanners",
+      "user_agent_token_bag": {
+        "mozilla/<": 2,
+        "compatible": 1,
+        "detectify": 1,
+        "https": 1,
+        "detectify.com/bot/": 1,
+        "linux": 1,
+        "u": 1,
+        "android": 1,
+        "<V>": 1,
+        "en-us": 1,
+        "lg-l<": 1,
+        "l": 1,
+        "build/iml<": 1,
+        "k": 1,
+        "applewebkit/<": 1,
+        "khtml": 1,
+        "like": 1,
+        "gecko": 1,
+        "version/<": 1,
+        "mobile": 1,
+        "safari/<": 1,
+        "acunetix-deepscan/<": 1,
+        "bdetectify": 1,
+        "b": 3,
+        "bcensysinspect/": 1,
+        "bnuclei": 1,
+        "bzgrab/": 1,
+        "bacunetix": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": true
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Various",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:archivers",
+      "user_agent_token_bag": {
+        "turnitin": 2,
+        "https": 1,
+        "bit.ly/<": 1,
+        "uvnfoq": 1,
+        "barchive": 1,
+        "org_bot": 1,
+        "b": 3,
+        "bia_archiver": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Various",
+      "cadence": null
+    },
+    {
+      "record_id": "mintlify:feedfetcher-google",
+      "user_agent_token_bag": {
+        "feedfetcher-google": 2,
+        "http": 1,
+        "www.google.com/feedfetcher.html": 1,
+        "b": 1
+      },
+      "header_bits": {
+        "accept": false,
+        "accept_language": false,
+        "accept_encoding": false,
+        "connection": false,
+        "vendor_identifying": false
+      },
+      "corpus_source_label": "mintlify:agents.json@ee1bc00a8c11",
+      "operator_label": "Google",
+      "cadence": null
+    }
+  ]
+}
