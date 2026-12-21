@@ -5,21 +5,31 @@ title: "Agent Traffic Clustering Exhibit"
 authors:
   - family-names: "Clouatre"
     given-names: "Hugues"
-    orcid: "https://orcid.org/0009-0000-9893-3113"
+    orcid: "https://orcid.org/0009-0002-4291-1999"
+    affiliation: "Universit\u00e9 de Bordeaux"
 repository-code: https://github.com/clouatre-labs/agent-traffic-clustering-exhibit
 license: Apache-2.0
 date-released: "2026-12-20"
 version: "0.1.0"
 abstract: >
-  A pre-registered clustering study of agent and crawler web traffic that
-  surfaces undeclared and impersonating AI bots. User-agent token bags and
-  header-presence bits are clustered with k-means, DBSCAN, and agglomerative
-  Ward; agreement with known-operator labels is evaluated against a
-  permutation null under a sealed analysis plan.
+  Pre-registered clustering exhibit testing whether unsupervised clustering of
+  catalogued AI-agent user-agent strings agrees with the operators that publish
+  them (36 Mintlify records, 7 operators), and how much of Cloudflare-identified
+  AI-bot traffic falls outside a fixed five-bot allowlist (51 weekly Cloudflare
+  Radar shares). Under the sealed v2 protocol, Ward clustering at k = 7 agrees
+  with operator labels above chance in both feature arms after Holm correction
+  (identity_stripped ARI 0.1845, names_included ARI 0.1415), but weakly: above
+  chance, not recovery of operators. Descriptively, the allowlist covered a mean
+  83.0 percent of identified AI-bot requests in weeks 1-13 and 67.3 percent in
+  weeks 14-51.
 keywords:
   - ai-agents
-  - bot-detection
+  - web-crawlers
+  - user-agent
   - clustering
-  - pre-registered-experiment
-  - reproducibility
+  - adjusted-rand-index
+  - permutation-test
   - cloudflare-radar
+  - pre-registered-experiment
+  - preregistration
+  - reproducibility
