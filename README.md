@@ -3,6 +3,7 @@
 # Agent Traffic Clustering Exhibit
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25487120.svg)](https://doi.org/10.5281/zenodo.25487120)
 [![Result](https://img.shields.io/badge/result-v2_sealed-red)](#primary-endpoints)
 [![Pre-registration](https://img.shields.io/badge/prereg-v2-purple)](seal/v2/seal.json)
 [![Corpora](https://img.shields.io/badge/corpora-2-orange)](#corpora)
@@ -131,4 +132,4 @@ v1 (protocol [METHODOLOGY.md](METHODOLOGY.md), seal [seal/seal.json](seal/seal.j
 
 If you cite this work, see [CITATION.cff](CITATION.cff) or:
 
-Clouatre, Hugues. *Agent Traffic Clustering Exhibit*. Version 0.1.0, released 2026-12-20. Apache-2.0. Dataset, https://github.com/clouatre-labs/agent-traffic-clustering-exhibit.
+Clouatre, Hugues. *Agent Traffic Clustering Exhibit*. Version 0.1.0, released 2026-12-20. Apache-2.0. Dataset, https://github.com/clouatre-labs/agent-traffic-clustering-exhibit. Release v0.1.0 and DOI [10.5281/zenodo.25487120](https://doi.org/10.5281/zenodo.25487120) archive the exhibit.
