@@ -1,6 +1,6 @@
 # Methodology v2
 
-Pre-registered: frozen by seal/v2/seal.json. This document, the frozen inputs under `data/v2/`, the feature builder under `scripts/v2/`, and the label-free pilot under `results/v2/pilot/` land before any v2 analysis code exists. The next change adds the analysis script and freezes this text, the code, the inputs, the pilot output, and `uv.lock` by hash in a new seal file under `seal/v2/`, before any v2 fit. The v1 protocol in [METHODOLOGY.md](METHODOLOGY.md) and every v1 file under `seal/`, `results/`, and `figures/` stay unchanged.
+Pre-registered: frozen by seal/v2/seal.json. The seal pins by sha256 this text, the frozen inputs under `data/v2/`, every script under `scripts/v2/` (feature builder, pilot, analysis script, seal tool), the label-free pilot output under `results/v2/pilot/`, `pyproject.toml`, `uv.lock`, and the sealed-run workflow, before any v2 fit. The v1 protocol in [METHODOLOGY.md](METHODOLOGY.md) and every v1 file under `seal/`, `results/`, and `figures/` stay unchanged.
 
 ## Why v2 exists
 
@@ -59,6 +59,7 @@ Ward is deterministic and does not depend on the silhouette argmax, which flippe
 
 - Silhouette curve of Ward fits over k = 2..12 and k* = argmax (ties to the smaller k).
 - k-means (`random_state=0`, `n_init=10`) at k = 7 and at k*, with ARI against labels reported as descriptive.
+- Ward at k*, with ARI against labels reported as descriptive.
 - DBSCAN takes no k: it is fit once per arm with the pilot-recorded `eps` and `min_samples=3`, descriptive only. `eps` per arm = 0.10 quantile of the nonzero pairwise Euclidean distances of that arm; the value is recorded by the pilot and sealed. For descriptive ARI, each DBSCAN noise point (label -1) is its own singleton cluster.
 
 ## Radar descriptive endpoints

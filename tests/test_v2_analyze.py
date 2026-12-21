@@ -118,6 +118,28 @@ def test_sealed_run_refuses_without_seal_or_platform(
     assert "error:" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize(
+    ("n_labels", "primary_k"),
+    [(36, 7), (35, 7), (36, 6)],
+    ids=["matches_seal", "record_count_mismatch", "primary_k_mismatch"],
+)
+def test_check_design_fails_closed_on_sealed_count_mismatch(n_labels, primary_k):
+    # Arrange
+    labels = analyze.synthetic_data()["labels"][:n_labels]
+    params = {"n_classes": 7, "n_records": 36, "primary_k": primary_k}
+    mismatch = (n_labels, primary_k) != (36, 7)
+
+    # Act
+    try:
+        analyze.check_design(labels, params)
+        raised = False
+    except analyze.AnalysisError:
+        raised = True
+
+    # Assert
+    assert raised is mismatch
+
+
 @pytest.mark.parametrize("target", [*seal.PINNED_FILES, "scripts/v2/analyze.py"])
 def test_seal_verify_names_path_with_one_byte_change(tmp_path, target):
     # Arrange

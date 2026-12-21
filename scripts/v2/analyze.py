@@ -533,13 +533,23 @@ def write_outputs(e, plots, labels, out_dir, fig_dir):
     render_figures(e, plots, labels, fig_dir)
 
 
+def check_design(labels, params):
+    """Fail closed unless n_records == sealed == 36 and primary_k == n classes."""
+    n_records, n_classes = len(labels), len(set(labels))
+    if not n_records == params["n_records"] == pilot.EXPECTED_RECORDS:
+        raise AnalysisError(f"{n_records} records != sealed {params['n_records']}")
+    if not params["primary_k"] == n_classes == params["n_classes"]:
+        raise AnalysisError(
+            f"sealed primary_k {params['primary_k']} != {n_classes} operator classes"
+        )
+
+
 def sealed_data(params):
     """Real inputs: records ordered by agent id ascending, both arms, Radar weeks."""
     radar = verify()
     records, _ = features.select_records(features.load_agents())
     records = sorted(records, key=lambda agent: agent["id"])
-    if len(records) != params["n_records"]:
-        raise AnalysisError(f"{len(records)} records != sealed {params['n_records']}")
+    check_design([agent["operator"] for agent in records], params)
     allowlist = [entry["user_agent"] for entry in pilot.radar_allowlist(radar)]
     if allowlist != params["radar"]["allowlist"]:
         raise AnalysisError(f"recomputed allowlist {allowlist} != sealed")

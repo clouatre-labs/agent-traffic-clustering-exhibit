@@ -1,13 +1,13 @@
 {
   "files": {
     ".github/workflows/sealed-run-v2.yml": "1dab32c280ebd3f26061a11f6383c900dad1fceeedb1bd64483c9e1fe91f7929",
-    "METHODOLOGY-v2.md": "1be32bf37f93738e61dd14f0a24eb93a56c1a862c06328f61a390df7f89bbf92",
+    "METHODOLOGY-v2.md": "d47a39b2efc7c836de9dbe3f7f2f15355c7e81dd2c1a724f9da2834f533fa56a",
     "data/v2/pins.json": "f3f290aad7d5889f4b1c03ef48eced27e2f9b9027ff5537b7ed7e586c822b11e",
     "data/v2/radar_user_agent_weekly.json": "63eea5de151d241372fe3ccf9a999947c745e604b57dc1011636a1d3fa36e499",
     "pyproject.toml": "f4333e314cdfbffb6da6a5d6d09beecdf637adbf548273284aa1a2923841abc8",
     "results/v2/pilot/pilot.json": "add86d11fc294ee80c2975bd1a23e9b8bbc81d697740ac643822315b9afe459d",
     "scripts/v2/__init__.py": "40ac26a0198034be97b5b4eab2c01b5a80e8d548da349669ff802e66be4a74e0",
-    "scripts/v2/analyze.py": "d7f8cdbac3f1d92aa16febb8568efa8c2913e9f99502c3f4c3af3b085ddc9303",
+    "scripts/v2/analyze.py": "4c01735320ec0bc4fb2a889723447cdb50b850e230d9e292ff1b19b23be279cc",
     "scripts/v2/features.py": "bcc4c9c4ab3e7bde867673c5a4c5e8c828c32eeb89a499350cb84363b83cacf4",
     "scripts/v2/ingest.py": "4cce17fe0ad71e99237063586e9ca2156a44b11dfa38069953218c23c282342b",
     "scripts/v2/pilot.py": "1f51dd7537ef94d617695a9c02a23ae0a5274ae9ec107558bbe59bf13def9dc4",
