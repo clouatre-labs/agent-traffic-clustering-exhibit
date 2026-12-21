@@ -66,6 +66,12 @@ jobs:
         run: uv run --locked python validate_schema.py results/pilot results/raw
       - name: Plumbing-only analysis
         run: uv run --locked python scripts/analyze.py --plumbing-only --records results/pilot
+      - name: Verify v2 frozen input pins (offline)
+        run: uv run --locked python -m scripts.v2.ingest --verify
+      - name: Regenerate v2 pilot and diff against committed
+        run: uv run --locked python -m scripts.v2.pilot --plumbing-only --check
+      - name: Unit tests
+        run: uv run --locked pytest -q
 
   integrity:
     name: Integrity
