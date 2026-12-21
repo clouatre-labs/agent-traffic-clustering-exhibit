@@ -20,6 +20,11 @@ and the methodology in `METHODOLOGY.md` are immutable after the seal: never edit
 - v2: the only agreement path is `python -m scripts.v2.analyze --sealed-run`, executed only in CI
   (`.github/workflows/sealed-run-v2.yml`) after `seal/v2/seal.json` is merged; locally, run only
   `--synthetic-selftest`. `seal/v2/` is immutable; `python -m scripts.v2.seal --verify` must pass.
+- v3: the only analysis path is `python -m scripts.v3.analyze --sealed-run`, executed only in CI
+  (`.github/workflows/sealed-run-v3.yml`); locally, run only `--synthetic-selftest`. `seal/v3/` is
+  immutable; `python -m scripts.v3.seal --verify` and `python -m scripts.v3.fetch --verify`
+  (offline) must pass. `PROTOCOL_v3.md` is frozen before any data fetch; never edit it, `seal/v3/`,
+  `results/v3/`, or `figures/v3/` to change a result.
 
 ## Layout
 
@@ -34,9 +39,14 @@ and the methodology in `METHODOLOGY.md` are immutable after the seal: never edit
 - `scripts/v2/`: v2 feature builder, pilot, analysis (`analyze.py`), and seal tool (`seal.py`), all pinned by `seal/v2/seal.json`.
 - `seal/v2/seal.json`: v2 pre-registration; sha256 of the protocol, frozen inputs, pilot output, `scripts/v2/`, `pyproject.toml`, `uv.lock`, and the sealed-run workflow, plus pilot-derived parameters.
 - `results/v2/sealed/`, `figures/v2/`: v2 sealed outputs; written only by the CI sealed run and re-derived byte-for-byte by the CI v2 Re-derivation job.
+- `PROTOCOL_v3.md`: v3 protocol, frozen before the v3 fetch; pinned by `seal/v3/seal.json`.
+- `data/v3/`: fresh Radar retrieval and pins; `scripts/v3/`: v3 fetch, analysis, and seal tool, all pinned by `seal/v3/seal.json`.
+- `seal/v3/seal.json`: v3 pre-registration; sha256 of the protocol, v2 and v3 inputs, the committed v2 sealed outputs, `scripts/v2/` and `scripts/v3/`, `pyproject.toml`, `uv.lock`, and the sealed-run workflow.
+- `results/v3/sealed/`, `figures/v3/`: v3 sealed outputs; written only by the CI sealed run and re-derived byte-for-byte by the CI v3 Re-derivation job.
 
 ## Validation
 
 - `uv run --locked python validate_schema.py --self-test` and `uv run --locked python validate_schema.py results/pilot results/raw` (the CI Schema Check job) must pass before push.
 - `sha256sum -c integrity/v1.sha256` (the CI Integrity job) must pass: sealed v1 files never change.
-- Reproduction: exact pinned commits and sha256 pins in `seal/pins.json` and `METHODOLOGY.md`.
+- `uv run --locked python -m scripts.v2.seal --verify` and `uv run --locked python -m scripts.v3.seal --verify` must pass: sealed v2 and v3 files never change.
+- Reproduction: exact pinned commits and sha256 pins in `seal/pins.json`, `METHODOLOGY.md`, `data/v2/pins.json`, `data/v3/pins.json`, and `PROTOCOL_v3.md`.
