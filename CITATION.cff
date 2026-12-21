@@ -8,7 +8,7 @@ authors:
     orcid: "https://orcid.org/0009-0002-4291-1999"
     affiliation: "Universit\u00e9 de Bordeaux"
 repository-code: https://github.com/clouatre-labs/agent-traffic-clustering-exhibit
-doi: 10.5281/zenodo.25487120
+doi: 10.5281/zenodo.25496529
 identifiers:
   - value: 10.5281/zenodo.25487120
     type: doi
@@ -16,9 +16,12 @@ identifiers:
   - value: 10.5281/zenodo.25487121
     type: doi
     description: Version-specific DOI for v0.1.0
+  - value: 10.5281/zenodo.25496529
+    type: doi
+    description: Version-specific DOI for v0.2.0 (v3)
 license: Apache-2.0
-date-released: "2026-12-20"
-version: "0.1.0"
+date-released: "2026-12-21"
+version: "0.2.0"
 abstract: >
   Pre-registered clustering exhibit testing whether unsupervised clustering of
   catalogued AI-agent user-agent strings agrees with the operators that publish
