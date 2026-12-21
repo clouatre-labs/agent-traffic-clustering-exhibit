@@ -55,6 +55,12 @@ RADAR_PARAMS = {
     "normalization": "PERCENTAGE",
 }
 VERIFIED_PARAMS = dict(RADAR_PARAMS, botVerificationStatus="VERIFIED")
+# Live-verified constraint (code 2001): limit_per_group is incompatible with
+# the CRAWL_PURPOSE dimension, so that one request omits it. Disclosed as a
+# pre-seal protocol note in DEVIATIONS.md; the protocol's other params hold.
+CRAWL_PURPOSE_PARAMS = {
+    key: value for key, value in RADAR_PARAMS.items() if key != "limitPerGroup"
+}
 CATALOG_LIMIT = 5000
 DETAIL_SAMPLE_SIZE = 5
 AI_ROBOTS_BASE = "https://raw.githubusercontent.com/ai-robots-txt/ai.robots.txt"
@@ -289,7 +295,12 @@ def fetch():
     }
 
     for name, endpoint in TIMESERIES_ENDPOINTS.items():
-        params = VERIFIED_PARAMS if name == "BOT_OPERATOR_VERIFIED" else RADAR_PARAMS
+        if name == "BOT_OPERATOR_VERIFIED":
+            params = VERIFIED_PARAMS
+        elif name == "CRAWL_PURPOSE":
+            params = CRAWL_PURPOSE_PARAMS
+        else:
+            params = RADAR_PARAMS
         response = _get_json(f"{endpoint}?{urllib.parse.urlencode(params)}", token)
         if response.get("success") is not True:
             raise FetchError(
@@ -375,12 +386,13 @@ def verify():
     for name in SERIES_FILES.values():
         document = json.loads((DATA_DIR / name).read_text("ascii"))
         params = document["request"]["params"]
-        expected_params = (
-            VERIFIED_PARAMS
-            if document["request"]["endpoint"] == TIMESERIES_ENDPOINTS["BOT_OPERATOR"]
-            and params.get("botVerificationStatus") == "VERIFIED"
-            else RADAR_PARAMS
-        )
+        endpoint = document["request"]["endpoint"]
+        if params.get("botVerificationStatus") == "VERIFIED":
+            expected_params = VERIFIED_PARAMS
+        elif endpoint == TIMESERIES_ENDPOINTS["CRAWL_PURPOSE"]:
+            expected_params = CRAWL_PURPOSE_PARAMS
+        else:
+            expected_params = RADAR_PARAMS
         if params != expected_params:
             raise FetchError(f"{name} request params differ from the frozen spec")
         kept = filter_weeks(

@@ -167,3 +167,17 @@ def test_client_side_filters_replicate_ignored_server_side_filters():
     assert [bot["slug"] for bot in by_slug] == ["gptbot"]
     assert [bot["slug"] for bot in by_categories] == ["claudebot"]
     assert combined == []
+
+
+def test_crawl_purpose_params_omit_limit_per_group_only():
+    # Arrange / Act
+    params = fetch.CRAWL_PURPOSE_PARAMS
+
+    # Assert
+    assert "limitPerGroup" not in params
+    assert "limitPerGroup" in fetch.RADAR_PARAMS
+    assert {
+        key: value
+        for key, value in fetch.RADAR_PARAMS.items()
+        if key != "limitPerGroup"
+    } == params
