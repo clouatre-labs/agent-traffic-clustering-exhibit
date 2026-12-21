@@ -5,58 +5,139 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
-  schema-check:
-    name: Schema Check
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
+  changes:
+    name: Changes
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up uv
-        uses: astral-sh/setup-uv@v5
-      - name: Self-test validator
-        run: uv run python validate_schema.py --self-test
-      - name: Validate record schemas
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Detect changes beyond top-level Markdown
+        id: filter
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
         run: |
-          uv run python validate_schema.py results/pilot
-          uv run python validate_schema.py results/raw
-      - name: Plumbing-only analysis
-        run: uv run python scripts/analyze.py --plumbing-only --records results/pilot
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then base="$PR_BASE"; else base="$PUSH_BEFORE"; fi
+          if [[ -z "$base" || "$base" =~ ^0+$ ]] || ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Docs-only means every changed path is a top-level *.md file; results/*.md stays covered.
+          if grep -qvE '^[^/]+\.md$' < <(git diff --name-only "$base" HEAD); then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "code=false" >> "$GITHUB_OUTPUT"
+          fi
 
-  sealed-run:
-    name: Sealed Run
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
+  schema:
+    name: Schema Check
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Set up uv
-        uses: astral-sh/setup-uv@v5
-      - name: Re-derive sealed endpoints from committed records
-        run: uv run python scripts/analyze.py --sealed-run
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Install locked dependencies
+        run: uv sync --locked
+      - name: Self-test validator
+        run: uv run --locked python validate_schema.py --self-test
+      - name: Validate record schemas
+        run: uv run --locked python validate_schema.py results/pilot results/raw
+      - name: Plumbing-only analysis
+        run: uv run --locked python scripts/analyze.py --plumbing-only --records results/pilot
+
+  integrity:
+    name: Integrity
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify sealed v1 files against the integrity manifest
+        run: sha256sum --check --strict integrity/v1.sha256
+
+  v1-linux-rederivation:
+    name: v1 Linux Re-derivation (informational)
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 15
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Re-derive v1 in a scratch copy and diff against committed outputs
+        run: |
+          scratch="$RUNNER_TEMP/v1-scratch"
+          out="$RUNNER_TEMP/v1-linux-rederivation"
+          mkdir -p "$scratch" "$out"
+          git archive HEAD | tar -x -C "$scratch"
+          cd "$scratch"
+          uv sync --locked
+          uv run --locked python -c "import platform, sys, numpy, scipy, sklearn, matplotlib; print(platform.machine(), sys.version.split()[0], numpy.__version__, scipy.__version__, sklearn.__version__, matplotlib.__version__)" > "$out/environment.txt"
+          uv run --locked python scripts/analyze.py --sealed-run
+          cp results/sealed-endpoints.json results/findings.md "$out/"
+          diff -u "$GITHUB_WORKSPACE/results/sealed-endpoints.json" results/sealed-endpoints.json > "$out/sealed-endpoints.diff" || true
+          diff -u "$GITHUB_WORKSPACE/results/findings.md" results/findings.md > "$out/findings.diff" || true
+          sha256sum --check "$GITHUB_WORKSPACE/integrity/v1.sha256" > "$out/integrity-check.txt" 2>&1 || true
+          cat "$out/environment.txt" "$out/integrity-check.txt"
+      - name: Upload re-derivation artifact
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: v1-linux-rederivation
+          path: ${{ runner.temp }}/v1-linux-rederivation
+          if-no-files-found: warn
 
   ci-result:
     name: CI Result
-    runs-on: ubuntu-latest
-    needs: [schema-check, sealed-run]
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 5
+    needs: [changes, schema, integrity, v1-linux-rederivation]
     if: always()
     permissions: {}
     steps:
-      - name: Verify all jobs passed or were skipped
+      - name: Verify required jobs passed (re-derivation is informational)
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          SCHEMA: ${{ needs.schema.result }}
+          INTEGRITY: ${{ needs.integrity.result }}
+          REDERIVATION: ${{ needs.v1-linux-rederivation.result }}
         run: |
-          if [[ "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}" == "true" ]]; then
-            echo "::error::One or more CI jobs failed or were cancelled."
+          echo "changes=$CHANGES schema=$SCHEMA integrity=$INTEGRITY v1-linux-rederivation=$REDERIVATION (informational)"
+          if [[ "$CHANGES" != "success" || "$INTEGRITY" != "success" ]]; then
+            echo "::error::Changes or Integrity did not succeed."
             exit 1
           fi
-          echo "All CI jobs passed or were skipped."
+          if [[ "$SCHEMA" != "success" && "$SCHEMA" != "skipped" ]]; then
+            echo "::error::Schema Check failed or was cancelled."
+            exit 1
+          fi
+          echo "All required CI jobs passed or were skipped."
