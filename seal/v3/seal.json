@@ -1,0 +1,82 @@
+{
+  "files": {
+    ".github/workflows/sealed-run-v3.yml": "a735f0f214643eb3b3f10d3af10ccb6ebbeb4c2f908acb2bbf84d614c0ddd12b",
+    "PROTOCOL_v3.md": "3adabb6b6d1dab79b14852f3f72126d3aa462bc78f9af20b4b8b3a6208daad4c",
+    "data/v2/pins.json": "f3f290aad7d5889f4b1c03ef48eced27e2f9b9027ff5537b7ed7e586c822b11e",
+    "data/v2/radar_user_agent_weekly.json": "63eea5de151d241372fe3ccf9a999947c745e604b57dc1011636a1d3fa36e499",
+    "data/v3/pins.json": "3bed85ee00845fe07b48e67c00a387fcbb0149a226ee4e3205311e85600e5917",
+    "data/v3/radar_user_agent_weekly.json": "248e2a20f0b74dfc1c713abcd59ad8600eb50ef43e6edbf6d1737e91eb126a50",
+    "figures/v2/fig1-primary-ari-null.png": "7470986332a157440d2580f691904616bb3d0f3f7d544913ecb0e0548b1e7b51",
+    "figures/v2/fig2-radar-allowlist-coverage.png": "2108ece67a3fa140f47fb28014d4880be5c6ec4cf6bfadb93e331bf57bd6e810",
+    "figures/v2/fig3-pca-ward-clusters.png": "f6b0829a5745fd7b13f1a9226b7375729fa41b9c090211166aba9abc66371ff7",
+    "pyproject.toml": "f4333e314cdfbffb6da6a5d6d09beecdf637adbf548273284aa1a2923841abc8",
+    "results/v2/sealed/endpoints.json": "b313a6c86a8d270f80af122a8834808c71fe699b76daa2c9163776916301a4ba",
+    "results/v2/sealed/findings.md": "96fe4f6b086cd99b3d0c0e26403d840ea323891e3fb9f7fe8c427da9b7c6b23d",
+    "scripts/v2/__init__.py": "40ac26a0198034be97b5b4eab2c01b5a80e8d548da349669ff802e66be4a74e0",
+    "scripts/v2/analyze.py": "4c01735320ec0bc4fb2a889723447cdb50b850e230d9e292ff1b19b23be279cc",
+    "scripts/v2/features.py": "bcc4c9c4ab3e7bde867673c5a4c5e8c828c32eeb89a499350cb84363b83cacf4",
+    "scripts/v2/ingest.py": "4cce17fe0ad71e99237063586e9ca2156a44b11dfa38069953218c23c282342b",
+    "scripts/v2/pilot.py": "1f51dd7537ef94d617695a9c02a23ae0a5274ae9ec107558bbe59bf13def9dc4",
+    "scripts/v2/seal.py": "62d4afe446b7097b08a0c390e933b3d985a276f03cc89f75bf9fe5e9d9d1567d",
+    "scripts/v3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scripts/v3/analyze.py": "3b95b226218006c6418e8313965dd819c955445988082cd2749aa6d5d702e01a",
+    "scripts/v3/fetch.py": "e016cd734fe48ba2d05c064800be823c1dbb4bd3c498b9babbdb5a46f4f27fdd",
+    "scripts/v3/seal.py": "0690148bdeb7b337131e9f2ed572abe2756874092bddcf2bcc7109307ffbd0f1",
+    "seal/v2/seal.json": "dec407f03767951c7980a0c8277fb6ce785e5dbb52f6d0aa7e83583bc8cbbb7a",
+    "uv.lock": "9c141773530946e0df7ce2f8b9a334d05a9a03b501caaf9f90f1c093419aa373"
+  },
+  "params": {
+    "allowlist": [
+      "Bingbot",
+      "ClaudeBot",
+      "GPTBot",
+      "Googlebot",
+      "Meta-ExternalAgent"
+    ],
+    "drift_threshold_pp": 5.0,
+    "exploratory_agents": [
+      "ClaudeBot",
+      "Claude-SearchBot"
+    ],
+    "in_sample_weeks": [
+      1,
+      13
+    ],
+    "max_change_points": 3,
+    "min_segment": 4,
+    "out_of_sample_weeks": [
+      14,
+      51
+    ],
+    "policy_events": [
+      {
+        "date": "2026-07-01",
+        "label": "Content Independence Day categories"
+      },
+      {
+        "date": "2026-09-15",
+        "label": "Mixed-use crawler defaults effective"
+      }
+    ],
+    "quarter_boundaries_after_week": [
+      13,
+      26,
+      39
+    ],
+    "seed": 0
+  },
+  "platform": {
+    "machine": "aarch64",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.7.2",
+      "scipy": "1.18.1"
+    },
+    "python": "3.13",
+    "runner": "ubuntu-26.04-arm",
+    "sys_platform": "linux"
+  },
+  "protocol": "PROTOCOL_v3.md",
+  "sealed_at": "2026-12-21"
+}
