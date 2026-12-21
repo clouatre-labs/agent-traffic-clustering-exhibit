@@ -28,6 +28,11 @@
       "identifier": "https://github.com/clouatre-labs/agent-traffic-clustering-exhibit/actions/runs/50710927060",
       "relation": "references",
       "resource_type": "other"
+    },
+    {
+      "identifier": "https://clouatre.ca/posts/clustering-the-crawlers/",
+      "relation": "isSupplementedBy",
+      "resource_type": "other"
     }
   ],
   "keywords": [
