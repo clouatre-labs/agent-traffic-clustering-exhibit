@@ -8,6 +8,14 @@ authors:
     orcid: "https://orcid.org/0009-0002-4291-1999"
     affiliation: "Universit\u00e9 de Bordeaux"
 repository-code: https://github.com/clouatre-labs/agent-traffic-clustering-exhibit
+doi: 10.5281/zenodo.25487120
+identifiers:
+  - value: 10.5281/zenodo.25487120
+    type: doi
+    description: Concept DOI (all versions)
+  - value: 10.5281/zenodo.25487121
+    type: doi
+    description: Version-specific DOI for v0.1.0
 license: Apache-2.0
 date-released: "2026-12-20"
 version: "0.1.0"
