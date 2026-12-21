@@ -22,6 +22,7 @@ Does unsupervised clustering of catalogued AI-agent user-agent strings agree wit
 - Primary (confirmatory): both Mintlify arms reject H0 after Holm step-down at alpha 0.05. The ARIs (0.1845 and 0.1415) sit well above the null 95th percentiles (0.0765 and 0.0708) but far below the 0.65 conventionally read as poor recovery (Steinley, 2004), where ARI 1 is perfect agreement.
 - Radar endpoints (descriptive only): the Radar series was viewed during the v2 design, so allowlist coverage, change points, and trend carry no inference.
 - v1 (superseded): the v1 sealed outputs stay unchanged and verified by [integrity/v1.sha256](integrity/v1.sha256); a post-seal audit disclosed 16 deviations in [DEVIATIONS.md](DEVIATIONS.md). See [History](#history).
+- v3 (pre-registered, sealed run pending): [PROTOCOL_v3.md](PROTOCOL_v3.md) is frozen before the v3 data fetch and pinned by [seal/v3/seal.json](seal/v3/seal.json), which also pins the committed v2 sealed outputs so continuity is byte-for-byte. A fresh Radar retrieval of the frozen 51-week window is stored under [data/v3/](data/v3/) (fetch commit `70dcae1a45a52ac2be09ac840003a7324aa5a382`, 2026-12-21, 51 weeks, 54 series). The sealed run executes only in CI ([sealed-run-v3 workflow](.github/workflows/sealed-run-v3.yml)) after merge; [results/v3/sealed/](results/v3/sealed/) does not exist until then.
 
 ## Corpora
 
@@ -94,7 +95,11 @@ Not evaluable in v2: header-presence, request-cadence, signature-conflict, and i
 | v2 protocol and frozen inputs (#8) | Are the v2 protocol, inputs, and label-free pilot frozen? | complete | [METHODOLOGY-v2.md](METHODOLOGY-v2.md), [data/v2/](data/v2/), [results/v2/pilot/](results/v2/pilot/) |
 | v2 pre-registration (#9) | Are the v2 analysis script and parameters sealed before the run? | complete, tag `prereg-v2` | [seal/v2/seal.json](seal/v2/seal.json) |
 | v2 sealed run | What do the sealed v2 endpoints read? | complete, CI run 50710927060 | [results/v2/sealed/](results/v2/sealed/), [figures/v2/](figures/v2/) |
-| v2 results | Are the sealed outputs committed and re-derived byte-for-byte? | this change | [README.md](README.md) |
+| v2 results | Are the sealed outputs committed and re-derived byte-for-byte? | complete | [results/v2/sealed/](results/v2/sealed/), [figures/v2/](figures/v2/) |
+| v3 protocol (#v3) | Is the v3 protocol frozen before any new data fetch? | complete | [PROTOCOL_v3.md](PROTOCOL_v3.md) |
+| v3 retrieval | Is the fresh Radar retrieval pinned by fetch commit and API meta? | complete, fetch commit `70dcae1a45a52ac2be09ac840003a7324aa5a382` | [data/v3/](data/v3/) |
+| v3 pre-registration | Is the v3 analysis sealed before the run? | complete | [seal/v3/seal.json](seal/v3/seal.json) |
+| v3 sealed run | Do the drift backtest, change-point dating, and operator-vs-category tests read? | pending CI | [sealed-run-v3 workflow](.github/workflows/sealed-run-v3.yml) |
 
 ## Repository Layout
 
@@ -104,6 +109,9 @@ Not evaluable in v2: header-presence, request-cadence, signature-conflict, and i
 - [results/v2/sealed/](results/v2/sealed/) and [figures/v2/](figures/v2/) - v2 sealed outputs, written only by the CI sealed run
 - [tests/](tests/) - v2 unit tests
 - [DEVIATIONS.md](DEVIATIONS.md) and [integrity/v1.sha256](integrity/v1.sha256) - v1 audit log and integrity manifest
+- [PROTOCOL_v3.md](PROTOCOL_v3.md) and [seal/v3/seal.json](seal/v3/seal.json) - the v3 protocol and its seal (sha256 of protocol, v2 and v3 inputs, committed v2 sealed outputs, `scripts/v2/` and `scripts/v3/`, `pyproject.toml`, `uv.lock`, and the sealed-run workflow)
+- [scripts/v3/](scripts/v3/) - v3 retrieval, sealed analysis (drift backtest, change-point dating, operator-vs-category test, v2 continuity re-derivation), and seal tool
+- [data/v3/](data/v3/) - fresh Radar retrieval and pins (fetch commit and response meta recorded)
 
 ## Reproduction
 
@@ -123,6 +131,16 @@ Not evaluable in v2: header-presence, request-cadence, signature-conflict, and i
    ```
 
 3. The sealed run is authoritative only on linux aarch64 with Python 3.13, through the [sealed-run-v2 workflow](.github/workflows/sealed-run-v2.yml). On every code change the CI v2 Re-derivation job (`ubuntu-26.04-arm`) runs `python -m scripts.v2.analyze --sealed-run` into a temporary directory and diffs it byte-for-byte against [results/v2/sealed/](results/v2/sealed/) and [figures/v2/](figures/v2/).
+
+4. For v3, verify both seals and run the v3 synthetic self-test (no real data is analysed locally):
+
+   ```bash
+   uv run --locked python -m scripts.v3.seal --verify
+   uv run --locked python -m scripts.v3.fetch --verify
+   uv run --locked python -m scripts.v3.analyze --synthetic-selftest
+   ```
+
+   The v3 sealed run (`python -m scripts.v3.analyze --sealed-run`) is CI-only: it re-derives the v2 sealed outputs byte-for-byte, backtests the 5.0 pp drift rule at every 13-week boundary, dates the change points against the 2026-07-01 and 2026-09-15 policy events, and runs the exploratory ClaudeBot vs Claude-SearchBot operator-vs-category test.
 
 ## History
 
