@@ -326,7 +326,11 @@ def fetch():
     for local, remote in AI_ROBOTS_FILES.items():
         payload = _get_bytes(f"{AI_ROBOTS_BASE}/{AI_ROBOTS_COMMIT}/{remote}")
         path = DATA_DIR / local
-        _write(path, payload.decode("utf-8"))
+        # Verbatim bytes: the sha256 pin covers the upstream file as published,
+        # including any non-ASCII characters it contains; only authored JSON in
+        # this repo is guaranteed ASCII (json.dumps ensure_ascii default).
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(payload)
         pins[local] = {
             "blob": AI_ROBOTS_BLOBS.get(remote),
             "commit": AI_ROBOTS_COMMIT,
