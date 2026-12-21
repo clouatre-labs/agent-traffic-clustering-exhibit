@@ -124,6 +124,59 @@ jobs:
       - name: Unit tests
         run: uv run --locked pytest -q
 
+  seal-v3:
+    name: Seal v3
+    # Not path-filtered: PROTOCOL_v3.md is a top-level Markdown file pinned by the seal.
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Install locked dependencies
+        run: uv sync --locked
+      - name: Verify seal v3 against every pinned file
+        run: uv run --locked python -m scripts.v3.seal --verify
+      - name: Synthetic self-test of the v3 analysis
+        run: uv run --locked python -m scripts.v3.analyze --synthetic-selftest
+      - name: Unit tests
+        run: uv run --locked pytest -q
+
+  v3-rederivation:
+    name: v3 Re-derivation
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Detect committed sealed run
+        id: sealed
+        run: |
+          if [[ -f results/v3/sealed/endpoints.json ]]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "No results/v3/sealed/endpoints.json yet; nothing to re-derive."
+          fi
+      - name: Set up uv
+        if: steps.sealed.outputs.present == 'true'
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Re-derive the sealed run and diff byte-for-byte
+        if: steps.sealed.outputs.present == 'true'
+        run: |
+          uv sync --locked
+          out="$RUNNER_TEMP/v3"
+          uv run --locked python -m scripts.v3.analyze --sealed-run --out-dir "$out/sealed" --fig-dir "$out/figures"
+          diff -r results/v3/sealed "$out/sealed"
+          diff -r figures/v3 "$out/figures"
+
   v2-rederivation:
     name: v2 Re-derivation
     needs: changes
@@ -197,7 +250,7 @@ jobs:
     name: CI Result
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 5
-    needs: [changes, schema, citation, integrity, seal-v2, v2-rederivation, v1-linux-rederivation]
+    needs: [changes, schema, citation, integrity, seal-v2, seal-v3, v2-rederivation, v3-rederivation, v1-linux-rederivation]
     if: always()
     permissions: {}
     steps:
@@ -208,12 +261,14 @@ jobs:
           CITATION: ${{ needs.citation.result }}
           INTEGRITY: ${{ needs.integrity.result }}
           SEAL_V2: ${{ needs.seal-v2.result }}
+          SEAL_V3: ${{ needs.seal-v3.result }}
           V2_REDERIVATION: ${{ needs.v2-rederivation.result }}
+          V3_REDERIVATION: ${{ needs.v3-rederivation.result }}
           REDERIVATION: ${{ needs.v1-linux-rederivation.result }}
         run: |
-          echo "changes=$CHANGES schema=$SCHEMA citation=$CITATION integrity=$INTEGRITY seal-v2=$SEAL_V2 v2-rederivation=$V2_REDERIVATION v1-linux-rederivation=$REDERIVATION (informational)"
-          if [[ "$CHANGES" != "success" || "$INTEGRITY" != "success" || "$SEAL_V2" != "success" ]]; then
-            echo "::error::Changes, Integrity, or Seal v2 did not succeed."
+          echo "changes=$CHANGES schema=$SCHEMA citation=$CITATION integrity=$INTEGRITY seal-v2=$SEAL_V2 seal-v3=$SEAL_V3 v2-rederivation=$V2_REDERIVATION v3-rederivation=$V3_REDERIVATION v1-linux-rederivation=$REDERIVATION (informational)"
+          if [[ "$CHANGES" != "success" || "$INTEGRITY" != "success" || "$SEAL_V2" != "success" || "$SEAL_V3" != "success" ]]; then
+            echo "::error::Changes, Integrity, or a Seal job did not succeed."
             exit 1
           fi
           if [[ "$CITATION" != "success" && "$CITATION" != "skipped" ]]; then
@@ -226,6 +281,10 @@ jobs:
           fi
           if [[ "$V2_REDERIVATION" != "success" && "$V2_REDERIVATION" != "skipped" ]]; then
             echo "::error::v2 Re-derivation failed or was cancelled."
+            exit 1
+          fi
+          if [[ "$V3_REDERIVATION" != "success" && "$V3_REDERIVATION" != "skipped" ]]; then
+            echo "::error::v3 Re-derivation failed or was cancelled."
             exit 1
           fi
           echo "All required CI jobs passed or were skipped."
