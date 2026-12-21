@@ -1,0 +1,578 @@
+{
+  "backtest": {
+    "boundaries": [
+      {
+        "baseline_mean": 83.0037089231,
+        "boundary_week": 14,
+        "decision": "TRIP",
+        "drop_pp": 9.9972352308,
+        "quarter": 2,
+        "quarter_mean": 73.0064736923,
+        "rebaselined": true
+      },
+      {
+        "baseline_mean": 73.0064736923,
+        "boundary_week": 27,
+        "decision": "TRIP",
+        "drop_pp": 5.4857662308,
+        "quarter": 3,
+        "quarter_mean": 67.5207074615,
+        "rebaselined": true
+      },
+      {
+        "baseline_mean": 67.5207074615,
+        "boundary_week": 40,
+        "decision": "TRIP",
+        "drop_pp": 6.5419777949,
+        "quarter": 4,
+        "quarter_mean": 60.9787296667,
+        "rebaselined": true
+      }
+    ],
+    "final_baseline_mean": 60.9787296667,
+    "quarters_mean": [
+      83.0037089231,
+      73.0064736923,
+      67.5207074615,
+      60.9787296667
+    ],
+    "threshold_pp": 5.0,
+    "total_drift_pp": 22.0249792564
+  },
+  "change_points": {
+    "change_points": [
+      {
+        "aligned_events": [],
+        "start": "2026-04-27",
+        "week": 19
+      },
+      {
+        "aligned_events": [],
+        "start": "2026-08-03",
+        "week": 33
+      },
+      {
+        "aligned_events": [
+          "Mixed-use crawler defaults effective"
+        ],
+        "start": "2026-09-14",
+        "week": 39
+      }
+    ],
+    "policy_events": [
+      {
+        "date": "2026-07-01",
+        "label": "Content Independence Day categories"
+      },
+      {
+        "date": "2026-09-15",
+        "label": "Mixed-use crawler defaults effective"
+      }
+    ],
+    "segmentation": {
+      "n": 38,
+      "penalty": 35.297812112,
+      "sigma": 2.2026842746
+    }
+  },
+  "continuity": {
+    "overlap": {
+      "added_agents": [],
+      "changed_weeks": 0,
+      "common_agents": 54,
+      "identical_week_agent_pairs": 2754,
+      "per_changed_week": [],
+      "removed_agents": []
+    },
+    "v2_rederivation": {
+      "files": {
+        "figures/v2/fig1-primary-ari-null.png": {
+          "committed_sha256": "7470986332a157440d2580f691904616bb3d0f3f7d544913ecb0e0548b1e7b51",
+          "derived_sha256": "7470986332a157440d2580f691904616bb3d0f3f7d544913ecb0e0548b1e7b51",
+          "match": true
+        },
+        "figures/v2/fig2-radar-allowlist-coverage.png": {
+          "committed_sha256": "2108ece67a3fa140f47fb28014d4880be5c6ec4cf6bfadb93e331bf57bd6e810",
+          "derived_sha256": "2108ece67a3fa140f47fb28014d4880be5c6ec4cf6bfadb93e331bf57bd6e810",
+          "match": true
+        },
+        "figures/v2/fig3-pca-ward-clusters.png": {
+          "committed_sha256": "f6b0829a5745fd7b13f1a9226b7375729fa41b9c090211166aba9abc66371ff7",
+          "derived_sha256": "f6b0829a5745fd7b13f1a9226b7375729fa41b9c090211166aba9abc66371ff7",
+          "match": true
+        },
+        "results/v2/sealed/endpoints.json": {
+          "committed_sha256": "b313a6c86a8d270f80af122a8834808c71fe699b76daa2c9163776916301a4ba",
+          "derived_sha256": "b313a6c86a8d270f80af122a8834808c71fe699b76daa2c9163776916301a4ba",
+          "match": true
+        },
+        "results/v2/sealed/findings.md": {
+          "committed_sha256": "96fe4f6b086cd99b3d0c0e26403d840ea323891e3fb9f7fe8c427da9b7c6b23d",
+          "derived_sha256": "96fe4f6b086cd99b3d0c0e26403d840ea323891e3fb9f7fe8c427da9b7c6b23d",
+          "match": true
+        }
+      },
+      "mode": "byte-for-byte",
+      "v2_seal_verify": "ok"
+    }
+  },
+  "deviations": [],
+  "environment": {
+    "machine": "aarch64",
+    "packages": {
+      "matplotlib": "3.10.8",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.7.2",
+      "scipy": "1.18.1"
+    },
+    "python": "3.13",
+    "sys_platform": "linux"
+  },
+  "operator_test": {
+    "agents": {
+      "Claude-SearchBot": {
+        "delta_out_minus_in": 1.8296724555,
+        "mean_in_sample_weeks_1_13": 0.6970203077,
+        "mean_out_sample_weeks_14_51": 2.5266927632
+      },
+      "ClaudeBot": {
+        "delta_out_minus_in": 1.253016083,
+        "mean_in_sample_weeks_1_13": 11.6826091538,
+        "mean_out_sample_weeks_14_51": 12.9356252368
+      }
+    },
+    "churn_pearson_p_nominal": 0.2643365273,
+    "churn_pearson_r_nominal": 0.1608928746,
+    "churn_spearman_p_nominal": 0.0370442059,
+    "churn_spearman_rho_nominal": 0.2957503001,
+    "label": "exploratory",
+    "pair_total_mean_in_sample_weeks_1_13": 12.3796294615,
+    "pair_total_mean_out_sample_weeks_14_51": 15.462318,
+    "share_pearson_p_nominal": 0.0065578709,
+    "share_pearson_r_nominal": 0.3759131023
+  },
+  "protocol": "PROTOCOL_v3.md",
+  "radar": {
+    "allowlist": [
+      "Bingbot",
+      "ClaudeBot",
+      "GPTBot",
+      "Googlebot",
+      "Meta-ExternalAgent"
+    ],
+    "coverage_mean": {
+      "in_sample_weeks_1_13": 83.0037089231,
+      "out_of_sample_weeks_14_51": 67.3315292368
+    },
+    "weeks": [
+      {
+        "coverage": 85.834256,
+        "long_tail": 14.165744,
+        "quarter": 1,
+        "sample": "in",
+        "start": "2025-12-22T00:00:00Z",
+        "week": 1
+      },
+      {
+        "coverage": 84.292163,
+        "long_tail": 15.707837,
+        "quarter": 1,
+        "sample": "in",
+        "start": "2025-12-29T00:00:00Z",
+        "week": 2
+      },
+      {
+        "coverage": 83.709276,
+        "long_tail": 16.290724,
+        "quarter": 1,
+        "sample": "in",
+        "start": "2026-01-05T00:00:00Z",
+        "week": 3
+      },
+      {
+        "coverage": 83.492516,
+        "long_tail": 16.507484,
+        "quarter": 1,
+        "sample": "in",
+        "start": "2026-01-12T00:00:00Z",
+        "week": 4
+      },
+      {
+        "coverage": 82.556671,
+        "long_tail": 17.443329,
+        "quarter": 1,
+        "sample": "in",
+        "start": "2026-01-19T00:00:00Z",
+        "week": 5
+      },
+      {
+        "coverage": 84.251767,
+        "long_tail": 15.748233,
+        "quarter": 1,
+        "sample": "in",
+        "start": "2026-01-26T00:00:00Z",
+        "week": 6
+      },
+      {
+        "coverage": 83.158028,
+        "long_tail": 16.841972,
+        "quarter": 1,
+        "sample": "in",
+        "start": "2026-02-02T00:00:00Z",
+        "week": 7
+      },
+      {
+        "coverage": 82.966041,
+        "long_tail": 17.033959,
+        "quarter": 1,
+        "sample": "in",
+        "start": "2026-02-09T00:00:00Z",
+        "week": 8
+      },
+      {
+        "coverage": 82.59239,
+        "long_tail": 17.40761,
+        "quarter": 1,
+        "sample": "in",
+        "start": "2026-02-16T00:00:00Z",
+        "week": 9
+      },
+      {
+        "coverage": 82.144137,
+        "long_tail": 17.855863,
+        "quarter": 1,
+        "sample": "in",
+        "start": "2026-02-23T00:00:00Z",
+        "week": 10
+      },
+      {
+        "coverage": 81.962465,
+        "long_tail": 18.037535,
+        "quarter": 1,
+        "sample": "in",
+        "start": "2026-03-02T00:00:00Z",
+        "week": 11
+      },
+      {
+        "coverage": 81.44546,
+        "long_tail": 18.55454,
+        "quarter": 1,
+        "sample": "in",
+        "start": "2026-03-09T00:00:00Z",
+        "week": 12
+      },
+      {
+        "coverage": 80.643046,
+        "long_tail": 19.356954,
+        "quarter": 1,
+        "sample": "in",
+        "start": "2026-03-16T00:00:00Z",
+        "week": 13
+      },
+      {
+        "coverage": 78.247431,
+        "long_tail": 21.752569,
+        "quarter": 2,
+        "sample": "out",
+        "start": "2026-03-23T00:00:00Z",
+        "week": 14
+      },
+      {
+        "coverage": 77.560538,
+        "long_tail": 22.439462,
+        "quarter": 2,
+        "sample": "out",
+        "start": "2026-03-30T00:00:00Z",
+        "week": 15
+      },
+      {
+        "coverage": 74.843679,
+        "long_tail": 25.156321,
+        "quarter": 2,
+        "sample": "out",
+        "start": "2026-04-06T00:00:00Z",
+        "week": 16
+      },
+      {
+        "coverage": 73.313555,
+        "long_tail": 26.686445,
+        "quarter": 2,
+        "sample": "out",
+        "start": "2026-04-13T00:00:00Z",
+        "week": 17
+      },
+      {
+        "coverage": 75.362741,
+        "long_tail": 24.637259,
+        "quarter": 2,
+        "sample": "out",
+        "start": "2026-04-20T00:00:00Z",
+        "week": 18
+      },
+      {
+        "coverage": 72.935846,
+        "long_tail": 27.064154,
+        "quarter": 2,
+        "sample": "out",
+        "start": "2026-04-27T00:00:00Z",
+        "week": 19
+      },
+      {
+        "coverage": 72.320099,
+        "long_tail": 27.679901,
+        "quarter": 2,
+        "sample": "out",
+        "start": "2026-05-04T00:00:00Z",
+        "week": 20
+      },
+      {
+        "coverage": 70.15418,
+        "long_tail": 29.84582,
+        "quarter": 2,
+        "sample": "out",
+        "start": "2026-05-11T00:00:00Z",
+        "week": 21
+      },
+      {
+        "coverage": 68.543989,
+        "long_tail": 31.456011,
+        "quarter": 2,
+        "sample": "out",
+        "start": "2026-05-18T00:00:00Z",
+        "week": 22
+      },
+      {
+        "coverage": 67.796234,
+        "long_tail": 32.203766,
+        "quarter": 2,
+        "sample": "out",
+        "start": "2026-05-25T00:00:00Z",
+        "week": 23
+      },
+      {
+        "coverage": 71.093494,
+        "long_tail": 28.906506,
+        "quarter": 2,
+        "sample": "out",
+        "start": "2026-06-01T00:00:00Z",
+        "week": 24
+      },
+      {
+        "coverage": 74.594678,
+        "long_tail": 25.405322,
+        "quarter": 2,
+        "sample": "out",
+        "start": "2026-06-08T00:00:00Z",
+        "week": 25
+      },
+      {
+        "coverage": 72.317694,
+        "long_tail": 27.682306,
+        "quarter": 2,
+        "sample": "out",
+        "start": "2026-06-15T00:00:00Z",
+        "week": 26
+      },
+      {
+        "coverage": 71.461237,
+        "long_tail": 28.538763,
+        "quarter": 3,
+        "sample": "out",
+        "start": "2026-06-22T00:00:00Z",
+        "week": 27
+      },
+      {
+        "coverage": 72.252087,
+        "long_tail": 27.747913,
+        "quarter": 3,
+        "sample": "out",
+        "start": "2026-06-29T00:00:00Z",
+        "week": 28
+      },
+      {
+        "coverage": 73.732534,
+        "long_tail": 26.267466,
+        "quarter": 3,
+        "sample": "out",
+        "start": "2026-07-06T00:00:00Z",
+        "week": 29
+      },
+      {
+        "coverage": 73.278932,
+        "long_tail": 26.721068,
+        "quarter": 3,
+        "sample": "out",
+        "start": "2026-07-13T00:00:00Z",
+        "week": 30
+      },
+      {
+        "coverage": 69.396813,
+        "long_tail": 30.603187,
+        "quarter": 3,
+        "sample": "out",
+        "start": "2026-07-20T00:00:00Z",
+        "week": 31
+      },
+      {
+        "coverage": 71.429131,
+        "long_tail": 28.570869,
+        "quarter": 3,
+        "sample": "out",
+        "start": "2026-07-27T00:00:00Z",
+        "week": 32
+      },
+      {
+        "coverage": 65.124319,
+        "long_tail": 34.875681,
+        "quarter": 3,
+        "sample": "out",
+        "start": "2026-08-03T00:00:00Z",
+        "week": 33
+      },
+      {
+        "coverage": 59.106959,
+        "long_tail": 40.893041,
+        "quarter": 3,
+        "sample": "out",
+        "start": "2026-08-10T00:00:00Z",
+        "week": 34
+      },
+      {
+        "coverage": 62.997259,
+        "long_tail": 37.002741,
+        "quarter": 3,
+        "sample": "out",
+        "start": "2026-08-17T00:00:00Z",
+        "week": 35
+      },
+      {
+        "coverage": 63.993715,
+        "long_tail": 36.006285,
+        "quarter": 3,
+        "sample": "out",
+        "start": "2026-08-24T00:00:00Z",
+        "week": 36
+      },
+      {
+        "coverage": 69.135697,
+        "long_tail": 30.864303,
+        "quarter": 3,
+        "sample": "out",
+        "start": "2026-08-31T00:00:00Z",
+        "week": 37
+      },
+      {
+        "coverage": 63.681212,
+        "long_tail": 36.318788,
+        "quarter": 3,
+        "sample": "out",
+        "start": "2026-09-07T00:00:00Z",
+        "week": 38
+      },
+      {
+        "coverage": 62.179302,
+        "long_tail": 37.820698,
+        "quarter": 3,
+        "sample": "out",
+        "start": "2026-09-14T00:00:00Z",
+        "week": 39
+      },
+      {
+        "coverage": 59.239698,
+        "long_tail": 40.760302,
+        "quarter": 4,
+        "sample": "out",
+        "start": "2026-09-21T00:00:00Z",
+        "week": 40
+      },
+      {
+        "coverage": 63.08891,
+        "long_tail": 36.91109,
+        "quarter": 4,
+        "sample": "out",
+        "start": "2026-09-28T00:00:00Z",
+        "week": 41
+      },
+      {
+        "coverage": 60.322772,
+        "long_tail": 39.677228,
+        "quarter": 4,
+        "sample": "out",
+        "start": "2026-10-05T00:00:00Z",
+        "week": 42
+      },
+      {
+        "coverage": 57.157707,
+        "long_tail": 42.842293,
+        "quarter": 4,
+        "sample": "out",
+        "start": "2026-10-12T00:00:00Z",
+        "week": 43
+      },
+      {
+        "coverage": 57.313095,
+        "long_tail": 42.686905,
+        "quarter": 4,
+        "sample": "out",
+        "start": "2026-10-19T00:00:00Z",
+        "week": 44
+      },
+      {
+        "coverage": 59.201731,
+        "long_tail": 40.798269,
+        "quarter": 4,
+        "sample": "out",
+        "start": "2026-10-26T00:00:00Z",
+        "week": 45
+      },
+      {
+        "coverage": 57.10241,
+        "long_tail": 42.89759,
+        "quarter": 4,
+        "sample": "out",
+        "start": "2026-11-02T00:00:00Z",
+        "week": 46
+      },
+      {
+        "coverage": 60.402752,
+        "long_tail": 39.597248,
+        "quarter": 4,
+        "sample": "out",
+        "start": "2026-11-09T00:00:00Z",
+        "week": 47
+      },
+      {
+        "coverage": 61.545977,
+        "long_tail": 38.454023,
+        "quarter": 4,
+        "sample": "out",
+        "start": "2026-11-16T00:00:00Z",
+        "week": 48
+      },
+      {
+        "coverage": 64.061152,
+        "long_tail": 35.938848,
+        "quarter": 4,
+        "sample": "out",
+        "start": "2026-11-23T00:00:00Z",
+        "week": 49
+      },
+      {
+        "coverage": 65.696958,
+        "long_tail": 34.303042,
+        "quarter": 4,
+        "sample": "out",
+        "start": "2026-11-30T00:00:00Z",
+        "week": 50
+      },
+      {
+        "coverage": 66.611594,
+        "long_tail": 33.388406,
+        "quarter": 4,
+        "sample": "out",
+        "start": "2026-12-07T00:00:00Z",
+        "week": 51
+      }
+    ]
+  }
+}
