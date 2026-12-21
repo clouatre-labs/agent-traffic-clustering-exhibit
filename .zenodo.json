@@ -4,7 +4,7 @@
   "upload_type": "dataset",
   "access_right": "open",
   "license": "Apache-2.0",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "language": "eng",
   "creators": [
     {
@@ -32,6 +32,16 @@
     {
       "identifier": "https://clouatre.ca/posts/clustering-the-crawlers/",
       "relation": "isSupplementedBy",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.5281/zenodo.25487121",
+      "relation": "isNewVersionOf",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://github.com/clouatre-labs/agent-traffic-clustering-exhibit/tree/prereg-v3",
+      "relation": "references",
       "resource_type": "other"
     }
   ],
