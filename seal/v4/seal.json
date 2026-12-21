@@ -37,7 +37,7 @@
     "scripts/v3/fetch.py": "e016cd734fe48ba2d05c064800be823c1dbb4bd3c498b9babbdb5a46f4f27fdd",
     "scripts/v3/seal.py": "0690148bdeb7b337131e9f2ed572abe2756874092bddcf2bcc7109307ffbd0f1",
     "scripts/v4/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "scripts/v4/analyze.py": "bde27b214d943b66d76b595b1c84eff28d2c6bf56162c5dde33731ca20e58476",
+    "scripts/v4/analyze.py": "9ac434d3b11df8dc7568b11f27ced391ac4aa2ba17f0276c2e9872b2a082e646",
     "scripts/v4/fetch.py": "3734637ab2ac2698aecc7f1c8970acd3134175ad90bcd93983bda19e0d6268c8",
     "scripts/v4/seal.py": "ae5a66924d23980969575b45d034a8a8631fa3740ea7fd4fa763a3c70c7e4268",
     "uv.lock": "9c141773530946e0df7ce2f8b9a334d05a9a03b501caaf9f90f1c093419aa373"

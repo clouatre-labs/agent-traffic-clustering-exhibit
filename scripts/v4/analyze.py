@@ -714,8 +714,12 @@ def sealed_run(out_dir, fig_dir):
                 "CRAWL_PURPOSE",
             )
         }
-        corpus = json.loads(
-            (fetch.DATA_DIR / "ai_robots_robots.json").read_text("utf-8")
+        # robots.json is a JSON object keyed by bot name; the arm needs the
+        # entry objects, not the keys (CI sealed run 50891526781 caught this).
+        corpus = list(
+            json.loads(
+                (fetch.DATA_DIR / "ai_robots_robots.json").read_text("utf-8")
+            ).values()
         )
         continuity = rederive_v2_and_v3()
         e = analyze(bots, weeks, corpus, continuity, refer_ratio_summary())
