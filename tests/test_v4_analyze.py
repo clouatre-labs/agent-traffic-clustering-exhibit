@@ -1,6 +1,8 @@
+import json
+
 """v4 analysis tests on synthetic fixtures only; no real data is analysed."""
 
-from scripts.v4 import analyze
+from scripts.v4 import analyze, fetch
 
 
 def test_normalize_operator_is_deterministic_and_handles_nulls():
@@ -100,3 +102,17 @@ def test_analyze_endpoints_on_synthetic_fixtures():
     assert sorted(e["primary"]) == ["identity_stripped", "names_included"]
     for drift in e["drift"].values():
         assert drift["backtest"]["threshold_pp"] == analyze.DRIFT_THRESHOLD_PP
+
+
+def test_real_ai_robots_corpus_entries_are_dicts():
+    # Arrange: the committed robots.json snapshot is a dict keyed by bot name.
+    # Act
+    corpus = list(
+        json.loads(
+            (fetch.DATA_DIR / "ai_robots_robots.json").read_text("utf-8")
+        ).values()
+    )
+
+    # Assert: the ai-robots arm iterates entries expecting .get("operator").
+    assert corpus
+    assert all(isinstance(entry, dict) and "operator" in entry for entry in corpus)
