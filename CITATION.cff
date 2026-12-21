@@ -6,7 +6,7 @@ authors:
   - family-names: "Clouatre"
     given-names: "Hugues"
     orcid: "https://orcid.org/0009-0000-9893-3113"
-repository-code: https://github.com/clouatre/agent-traffic-clustering-exhibit
+repository-code: https://github.com/clouatre-labs/agent-traffic-clustering-exhibit
 license: Apache-2.0
 date-released: "2026-12-20"
 version: "0.1.0"
