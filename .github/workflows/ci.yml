@@ -288,3 +288,28 @@ jobs:
             exit 1
           fi
           echo "All required CI jobs passed or were skipped."
+
+  seal-v4:
+    name: Seal v4
+    # Not path-filtered: PROTOCOL_v4.md is a top-level Markdown file pinned by the seal.
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Install locked dependencies
+        run: uv sync --locked
+      - name: Verify seal v4 when frozen
+        run: |
+          if [[ -f seal/v4/seal.json ]]; then
+            uv run --locked python -m scripts.v4.seal --verify
+            uv run --locked python -m scripts.v4.analyze --synthetic-selftest
+          else
+            echo "seal/v4/seal.json is not frozen yet; the v4 fetch and seal land at freeze time."
+          fi
+      - name: Unit tests
+        run: uv run --locked pytest -q
