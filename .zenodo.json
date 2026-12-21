@@ -1,0 +1,48 @@
+{
+  "title": "Agent Traffic Clustering Exhibit: AI-agent user-agent clustering agrees with operators above chance but weakly",
+  "description": "<p><strong>Pre-registered clustering exhibit testing whether unsupervised clustering of catalogued AI-agent user-agent strings agrees with the operators that publish them (36 Mintlify agent-traffic records, 7 operators), and how much of Cloudflare-identified AI-bot traffic falls outside a fixed allowlist of the five most common bots (51 weekly Cloudflare Radar user-agent shares, 2025-12-22 to 2026-12-14).</strong></p><h3>Design</h3><p>The v2 protocol (<code>METHODOLOGY-v2.md</code>) is frozen by <code>seal/v2/seal.json</code> and the tag <code>prereg-v2</code> (commit <code>894667f3e284ab4c52f8169477c0e98b4fd56196</code>), which pin by sha256 the protocol text, the frozen inputs, every v2 script, the label-free pilot output, <code>pyproject.toml</code>, <code>uv.lock</code>, and the sealed-run workflow before any v2 fit. Two feature arms are built from the literal user-agent examples: names_included (the token-count bag) and identity_stripped (URLs replaced by a sentinel and operator, agent-id, and agent-name tokens removed by a generated stoplist), a falsification test of structure beyond declared identity. The primary endpoint per arm is the adjusted Rand index (ARI) between Ward clustering at k = 7 and the operator labels, with a one-sided permutation p over 10000 shared label permutations (seed 0) and Holm step-down at alpha 0.05. Silhouette-selected k, k-means, and DBSCAN fits are descriptive. The Radar series was viewed during the v2 design, so allowlist coverage (allowlist fixed from weeks 1-13), binary-segmentation change points, and the Theil-Sen trend on weeks 14-51 are descriptive only. The sealed run executed once in CI on <code>ubuntu-26.04-arm</code> with CPython 3.13 (Sealed Run v2, GitHub Actions run 50710927060); a required CI job re-runs the sealed analysis and diffs the outputs byte-for-byte.</p><h3>Results</h3><p>Both primary arms reject H0 after Holm correction: identity_stripped ARI 0.1845 (permutation p 0.0010, Holm p 0.0020, null 95th percentile 0.0765) and names_included ARI 0.1415 (permutation p 0.0047, Holm p 0.0047, null 95th percentile 0.0708). Both values are low in absolute terms, far below the 0.65 conventionally read as poor recovery (Steinley, 2004): agreement is above chance, not recovery of operators. Descriptively, silhouette selects k* = 12 (identity_stripped, ARI 0.1423) and k* = 2 (names_included, ARI -0.0220); DBSCAN gives ARI -0.0207 and -0.0212. The five-bot allowlist (Googlebot, Meta-ExternalAgent, GPTBot, ClaudeBot, Bingbot) covered a mean 83.0037 percent of Cloudflare-identified AI-bot requests in weeks 1-13 and 67.3315 percent in weeks 14-51; the long tail was 14.1657 percent in week 1, peaked at 42.8976 percent in week 46 (2026-11-02), and was 33.3884 percent in week 51. Change points on the weeks 14-51 long tail fall at week 19 (2026-04-27), week 33 (2026-08-03), and week 39 (2026-09-14); the Theil-Sen slope is 0.4851 per week (95% 0.3390 to 0.6048).</p><h3>Caveats</h3><p>Radar values are weekly percent shares of the AI-bot requests Cloudflare identifies, not volumes; weekly shares are autocorrelated, so the Kendall p-value is nominal. The long tail holds declared, named bots, not undeclared or impersonating traffic. The Mintlify corpus was analysed in v1, so the Mintlify endpoints are a secondary-data pre-registration. Header-presence, request-cadence, signature-conflict, and impersonation endpoints are not evaluable: neither corpus holds per-agent or per-request header data, and catalog entries are self-declared. The sealed run is authoritative only on the pinned Linux CI platform. The v1 sealed outputs are retained unchanged and verified by <code>integrity/v1.sha256</code>, but are superseded for interpretation: a post-seal audit disclosed 16 deviations (<code>DEVIATIONS.md</code>), and v1 is not evidence for operator-recovery or allowlist-staleness claims.</p><h3>Contents</h3><p>The archive includes the v2 protocol and seal (<code>METHODOLOGY-v2.md</code>, <code>seal/v2/seal.json</code>), the checksum-pinned v2 inputs (<code>data/v2/</code>: the Mintlify catalog at upstream commit <code>ee1bc00a8c11086c5ddd853f871b8434f8531d0c</code> and the stored Radar response, with sha256 pins in <code>data/v2/pins.json</code>), the v2 ingest, feature, pilot, analysis, and seal code (<code>scripts/v2/</code>) with unit tests (<code>tests/</code>), the label-free pilot output (<code>results/v2/pilot/</code>), the sealed endpoints and findings written by the CI sealed run (<code>results/v2/sealed/endpoints.json</code>, <code>results/v2/sealed/findings.md</code>), three figures (<code>figures/v2/</code>), the locked environment (<code>pyproject.toml</code>, <code>uv.lock</code>), and the superseded v1 protocol, seal, outputs, and audit log (<code>METHODOLOGY.md</code>, <code>seal/</code>, <code>results/</code>, <code>figures/</code>, <code>DEVIATIONS.md</code>).</p><h3>Reuse</h3><p>Verify the seal and the v1 integrity manifest offline, then run the synthetic self-test and unit tests: <code>uv sync --locked</code>, <code>uv run --locked python -m scripts.v2.seal --verify</code>, <code>shasum -a 256 -c integrity/v1.sha256</code>, <code>uv run --locked python -m scripts.v2.analyze --synthetic-selftest</code>, <code>uv run --locked pytest -q</code>. The sealed numbers re-derive with <code>python -m scripts.v2.analyze --sealed-run</code> on linux aarch64 with Python 3.13 through the committed sealed-run workflow; no network access or API token is needed to reproduce from the stored inputs. Source repository: <a href=\"https://github.com/clouatre-labs/agent-traffic-clustering-exhibit\">github.com/clouatre-labs/agent-traffic-clustering-exhibit</a>.</p>",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "version": "0.1.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Clou\u00e2tre, Hugues",
+      "affiliation": "Universit\u00e9 de Bordeaux",
+      "orcid": "0009-0002-4291-1999"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/clouatre-labs/agent-traffic-clustering-exhibit",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/clouatre-labs/agent-traffic-clustering-exhibit/tree/prereg-v2",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://github.com/clouatre-labs/agent-traffic-clustering-exhibit/actions/runs/50710927060",
+      "relation": "references",
+      "resource_type": "other"
+    }
+  ],
+  "keywords": [
+    "ai-agents",
+    "web-crawlers",
+    "user-agent",
+    "clustering",
+    "adjusted-rand-index",
+    "permutation-test",
+    "cloudflare-radar",
+    "pre-registered-experiment",
+    "preregistration",
+    "reproducibility"
+  ],
+  "custom": {
+    "code:codeRepository": "https://github.com/clouatre-labs/agent-traffic-clustering-exhibit"
+  }
+}
