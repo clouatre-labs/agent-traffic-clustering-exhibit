@@ -26,8 +26,11 @@ and the methodology in `METHODOLOGY.md` are immutable after the seal: never edit
 - `results/sealed-endpoints.json`, `results/findings.md`: sealed outputs; regenerate only via
   `scripts/analyze.py --sealed-run`.
 - `figures/`: generated only by committed scripts; never hand-edited.
+- `DEVIATIONS.md`: disclosure log of v1 audit deviations; record new deviations here, never by editing sealed files.
+- `integrity/v1.sha256`: sha256 manifest of every sealed v1 file under `seal/`, `results/`, `figures/`.
 
 ## Validation
 
-- `python -m scripts.validate_schema` (or the CI Schema Check job) must pass before push.
+- `uv run --locked python validate_schema.py --self-test` and `uv run --locked python validate_schema.py results/pilot results/raw` (the CI Schema Check job) must pass before push.
+- `sha256sum -c integrity/v1.sha256` (the CI Integrity job) must pass: sealed v1 files never change.
 - Reproduction: exact pinned commits and sha256 pins in `seal/pins.json` and `METHODOLOGY.md`.

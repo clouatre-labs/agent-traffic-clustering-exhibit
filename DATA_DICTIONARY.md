@@ -14,6 +14,7 @@ Runtime pin: Python 3.11+ and scikit-learn 1.7.2 (pinned in `pyproject.toml`).
 - `results/raw/mintlify_records.json` - per-agent records derived from the pinned Mintlify agent-traffic corpus
 - `results/pilot/` - the same schema, small real slice of both corpora, committed for CI
 - `seal/pins.json` - corpus pins and SHA-256 digests (see below)
+- `seal/seal.json` - sealed analysis configuration, including the co-primary allowlist
 
 ## Record file envelope
 
@@ -50,9 +51,9 @@ Each record file is a JSON object with `allow_nan=False` serialization:
 The Cloudflare Radar aggregates do not expose per-agent header presence, so
 Radar records carry `false` bits and are distinguished by
 `corpus_source_label`; the pinned primary space is therefore driven by Radar
-user-agent token bags. The Mintlify corpus documents headers per agent
-(`data/headers.json` cross-referenced with `data/agents.json`), so Mintlify
-records carry true presence bits.
+user-agent token bags.
+
+Mintlify bits are a substring heuristic: `scripts/ingest.py` sets a bit when a header name or vendor marker string appears anywhere in the lowercased, serialized `data/agents.json` entry (including notes and docs). `data/headers.json` is a generic header glossary with no per-agent header data; ingest never fetches, pins, or uses it. `accept_language`, `accept_encoding`, and `connection` are false for every Mintlify record, so the bits are not observed header presence ([DEVIATIONS.md](DEVIATIONS.md) D3).
 
 ### user_agent_token_bag derivation
 
@@ -78,4 +79,5 @@ for checksum pins and the sealed analysis configuration.
 | --- | --- | --- |
 | `radar` | object | Endpoint URL, query parameters, retrieval date, `sha256` of the stored response |
 | `mintlify` | object | Repository, pinned commit sha, `sha256` of `data/agents.json` at that commit, retrieval date |
-| `allowlist` | array | Pinned top-5 user-agent allowlist used by the co-primary endpoint |
+
+`pins.json` has no allowlist field: the co-primary allowlist lives in `seal/seal.json` (`allowlist_top5_user_agents`, with `allowlist_source`); it contradicts its declared rule ([DEVIATIONS.md](DEVIATIONS.md) D1). `pins.json` also does not pin `seal/artifacts/radar_timeseries.json`, the co-primary input; its sha256 is recorded in DEVIATIONS.md D7 and checked through [integrity/v1.sha256](integrity/v1.sha256).

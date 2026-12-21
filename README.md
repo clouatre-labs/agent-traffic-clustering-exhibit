@@ -9,13 +9,13 @@
 
 ## Abstract
 
-Does unsupervised clustering of agent and crawler web traffic recover known AI bot operators, and how much request volume sits outside the published allowlists that sites use to admit declared agents? This exhibit answers both questions on two publicly documented, checksum-pinned corpora: Cloudflare Radar AI bot aggregates and the Mintlify agent-traffic corpus. Every corpus is reduced to per-agent records whose feature space is pinned before any analysis: header-presence bits plus an L2-normalized, version-masked user-agent token bag, block-weighted so the maximum Euclidean distance in the concatenated vector is exactly 2. K-means, DBSCAN, and agglomerative Ward cluster the pinned space; agreement with known-operator labels is measured by adjusted Rand index against a 10,000-permutation null under a sealed reading criterion, with k chosen by silhouette argmax. On the labeled Mintlify corpus, operator structure is weak but statistically detectable (k-means ARI 0.0397, p=0.0013; Ward ARI 0.0449, p=0.0002; DBSCAN with the sealed eps is not significant), while on the Radar corpus every family scores ARI 0.0 because each aggregated record carries a unique operator label. Descriptively, the long-tail share of Radar AI bot request volume outside a pinned top-5 user-agent allowlist falls from 0.3591 to 0.3373 across the pinned four-week window: roughly a third of AI bot traffic remains outside the published allowlists. The primary result is sealed before analysis; all other findings are descriptive.
+Does unsupervised clustering of agent and crawler web traffic recover known AI bot operators, and how much request volume sits outside the published allowlists that sites use to admit declared agents? This exhibit answers both questions on two publicly documented, checksum-pinned corpora: Cloudflare Radar AI bot aggregates and the Mintlify agent-traffic corpus. Every corpus is reduced to per-agent records whose feature space is pinned before any analysis: header-presence bits plus an L2-normalized, version-masked user-agent token bag, block-weighted so the maximum Euclidean distance in the concatenated vector is exactly 2. K-means, DBSCAN, and agglomerative Ward cluster the pinned space; agreement with known-operator labels is measured by adjusted Rand index against a 10,000-permutation null under a sealed reading criterion, with k chosen by silhouette argmax. On the labeled Mintlify corpus, operator structure is weak but statistically detectable (k-means ARI 0.0397, p=0.0013; Ward ARI 0.0449, p=0.0002; DBSCAN with the sealed eps is not significant), while on the Radar corpus the ARI is not evaluable because each aggregated record carries a unique operator label, which forces ARI 0.0 by construction ([D2](DEVIATIONS.md)). Descriptively, the long-tail share of Radar AI bot request volume outside a pinned top-5 user-agent allowlist falls from 0.3591 to 0.3373 across the pinned four-week window: roughly a third of AI bot traffic remains outside the published allowlists. The primary result is sealed before analysis; all other findings are descriptive.
 
 </div>
 
 ## Status
 
-**Sealed primary result: read.** The primary endpoint (adjusted Rand index against known-operator labels, tested against a 10,000-permutation null) was read in the sealed-run phase; see Table 2. Everything below the primary line is descriptive: silhouette curves, cluster structure, and allowlist-volume change-point descriptions carry no inferential claim. See [METHODOLOGY.md](METHODOLOGY.md) for the pre-registered protocol and [results/findings.md](results/findings.md) for the sealed findings.
+**v1 sealed result: read, audited, superseded for interpretation.** The v1 sealed outputs re-derive byte-identically on macOS from the committed records, artifacts, script, and lockfile, and CI verifies every sealed file against [integrity/v1.sha256](integrity/v1.sha256). A post-seal audit disclosed 16 deviations in [DEVIATIONS.md](DEVIATIONS.md): among them, the co-primary allowlist contradicts its own declared rule and the trend direction reverses under that rule (D1), the Radar ARI is not evaluable (D2), the header bits are a substring heuristic (D3), and the Mintlify primary is platform-dependent (D16). v1 is therefore not suitable as evidence for operator-recovery or allowlist-staleness claims. The v1 files stay unchanged; a v2 pre-registration is forthcoming as a new seal file. See [METHODOLOGY.md](METHODOLOGY.md) for the v1 protocol and [results/findings.md](results/findings.md) for the sealed findings.
 
 ## Corpora
 
@@ -36,8 +36,8 @@ Does unsupervised clustering of agent and crawler web traffic recover known AI b
 | ARI k-means (Mintlify) | 0.0397, p=0.0013 | primary, significant at alpha=0.05 |
 | ARI Ward (Mintlify) | 0.0449, p=0.0002 | primary, significant at alpha=0.05 |
 | ARI DBSCAN (Mintlify) | 0.0007, p=0.4592 | primary, not significant |
-| ARI, all families (Radar) | 0.0000 | labeling artifact: unique operator per record |
-| Long-tail share of Radar AI bot volume outside the pinned top-5 allowlist | 0.3591 -> 0.3373 | co-primary, descriptive, pinned 4-week Radar window |
+| ARI, all families (Radar) | 0.0000 | not evaluable ([D2](DEVIATIONS.md)): unique operator per record forces ARI 0 |
+| Long-tail share of Radar AI bot volume outside the pinned top-5 allowlist | 0.3591 -> 0.3373 | co-primary, descriptive, pinned 4-week Radar window; sealed allowlist, direction reverses under the declared rule ([D1](DEVIATIONS.md)) |
 
 ## Phases
 
@@ -63,7 +63,7 @@ Does unsupervised clustering of agent and crawler web traffic recover known AI b
 
 ![Heatmaps of the five header-presence bits per predicted cluster. Cell value is the fraction of records in the cluster with that bit set; the Radar corpus is uniformly zero because its aggregates do not expose header presence.](figures/fig3-header-signature-heatmap.png)
 
-*Figure 3: Header-signature heatmap per predicted cluster, with per-cell values annotated on a per-panel color range. Header presence separates clusters only on the Mintlify corpus, whose raw records expose headers; the Radar panel is uniformly 0.00, a documented labeling artifact noted in the figure footnote.*
+*Figure 3: Header-signature heatmap per predicted cluster, with per-cell values annotated on a per-panel color range. Mintlify header bits come from a substring heuristic over the agent catalog, not observed headers ([D3](DEVIATIONS.md)); the Radar panel is uniformly 0.00, a documented labeling artifact noted in the figure footnote.*
 
 ## Repository Layout
 
@@ -77,38 +77,44 @@ Does unsupervised clustering of agent and crawler web traffic recover known AI b
 - [METHODOLOGY.md](METHODOLOGY.md) - the pre-registered protocol
 - [DATA_DICTIONARY.md](DATA_DICTIONARY.md) - the record schema
 - [validate_schema.py](validate_schema.py) - schema validation for the raw records
+- [DEVIATIONS.md](DEVIATIONS.md) - disclosure log of v1 audit deviations
+- [integrity/v1.sha256](integrity/v1.sha256) - sha256 manifest of every sealed v1 file, checked in CI
+- [scripts/diagnostics/](scripts/diagnostics/) - read-only deviation diagnostics cited in DEVIATIONS.md
 
 ## Reproduction
 
-1. Install [uv](https://docs.astral.sh/uv/) and clone this repository. Reproduce at the pinned repository commit `ff65f1bf0c95cbde54a79cb4c24ff16690ef8444`:
+Nothing live is needed: the committed artifacts, records, and lockfile are the inputs. Do not run `scripts/ingest.py` without `--offline`; an online ingest needs a Cloudflare API token and overwrites `seal/artifacts/`, `seal/pins.json`, and `results/raw/` with a new window.
+
+1. Install [uv](https://docs.astral.sh/uv/), clone this repository on `main`, install the locked environment, and verify the sealed files. The sealed outputs were last re-derived byte-identically on macOS at commit `200243c36cd0f891ea7138d10aaf0720894e2bc2`; no later commit changes them, and CI checks them against [integrity/v1.sha256](integrity/v1.sha256):
 
    ```bash
-   git checkout ff65f1bf0c95cbde54a79cb4c24ff16690ef8444
+   uv sync --locked
+   shasum -a 256 -c integrity/v1.sha256
    ```
 
-2. Ingest and checksum-pin both corpora (the Radar API reads `CLOUDFLARE_API_TOKEN` from the environment; responses are stored and pinned so nothing live is needed to reproduce):
+2. Validate the record schema:
 
    ```bash
-   uv run python scripts/ingest.py
+   uv run --locked python validate_schema.py --self-test
+   uv run --locked python validate_schema.py results/pilot results/raw
    ```
 
 3. Run the pipeline in plumbing-only mode (validates schema, cluster counts, and findings-table generation; computes and prints no agreement number):
 
    ```bash
-   uv run python scripts/analyze.py --plumbing-only
+   uv run --locked python scripts/analyze.py --plumbing-only --records results/pilot
    ```
 
-4. Re-derive the sealed endpoints from the committed raw records:
+4. Re-derive the sealed endpoints from the committed raw records, then compare with the committed outputs:
 
    ```bash
-   uv run python scripts/analyze.py --sealed-run
+   uv run --locked python scripts/analyze.py --sealed-run
+   git status --short results/ figures/
    ```
 
-5. Validate the record schema:
+   On macOS the tree stays clean. On Linux arm64 the outputs differ ([D16](DEVIATIONS.md)); CI uploads that re-derivation as the `v1-linux-rederivation` artifact.
 
-   ```bash
-   uv run python validate_schema.py
-   ```
+5. Optional: rebuild the records from the stored artifacts with `uv run --locked python scripts/ingest.py --offline --pilot`. The output embeds today's date as the retrieval date, so restore with `git checkout -- seal results` afterwards.
 
 The pinned artifacts and their SHA-256 digests live in [seal/](seal/); raw per-agent records live in [results/raw/](results/raw/) and the pilot slice in [results/pilot/](results/pilot/).
 
