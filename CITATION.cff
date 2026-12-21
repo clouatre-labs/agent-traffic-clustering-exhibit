@@ -8,7 +8,7 @@ authors:
     orcid: "https://orcid.org/0009-0002-4291-1999"
     affiliation: "Universit\u00e9 de Bordeaux"
 repository-code: https://github.com/clouatre-labs/agent-traffic-clustering-exhibit
-doi: 10.5281/zenodo.25496529
+doi: 10.5281/zenodo.25504420
 identifiers:
   - value: 10.5281/zenodo.25487120
     type: doi
@@ -19,9 +19,12 @@ identifiers:
   - value: 10.5281/zenodo.25496529
     type: doi
     description: Version-specific DOI for v0.2.0 (v3)
+  - value: 10.5281/zenodo.25504420
+    type: doi
+    description: Version-specific DOI for v0.3.0 (v4)
 license: Apache-2.0
 date-released: "2026-12-21"
-version: "0.2.0"
+version: "0.3.0"
 abstract: >
   Pre-registered clustering exhibit testing whether unsupervised clustering of
   catalogued AI-agent user-agent strings agrees with the operators that publish
@@ -32,7 +35,11 @@ abstract: >
   (identity_stripped ARI 0.1845, names_included ARI 0.1415), but weakly: above
   chance, not recovery of operators. Descriptively, the allowlist covered a mean
   83.0 percent of identified AI-bot requests in weeks 1-13 and 67.3 percent in
-  weeks 14-51.
+  weeks 14-51, with drift persistent across all four quarters (v3). Version 4
+  applies the same sealed protocol to the 2234-bot Radar catalog corpus and no
+  longer rejects H0 (Holm p 0.1576 in both arms); exploratory operator-level
+  drift trips the 5.0 pp threshold while crawl-purpose mix is flat. This
+  release (v0.3.0) packages v2, v3, and v4.
 keywords:
   - ai-agents
   - web-crawlers

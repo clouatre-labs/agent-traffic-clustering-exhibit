@@ -4,14 +4,14 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25487120.svg)](https://doi.org/10.5281/zenodo.25487120)
-[![Result](https://img.shields.io/badge/result-v2_sealed-red)](#primary-endpoints)
-[![Pre-registration](https://img.shields.io/badge/prereg-v2-purple)](seal/v2/seal.json)
+[![Result](https://img.shields.io/badge/result-v2-v4_sealed-red)](#v4-sealed-endpoints)
+[![Pre-registration](https://img.shields.io/badge/prereg-v2--v4-purple)](seal/v4/seal.json)
 [![Corpora](https://img.shields.io/badge/corpora-2-orange)](#corpora)
 [![Schema](https://img.shields.io/badge/schema-validated-green)](validate_schema.py)
 
 ## Abstract
 
-Does unsupervised clustering of catalogued AI-agent user-agent strings agree with the operators that publish them, and how much of Cloudflare-identified AI-bot traffic falls outside a fixed allowlist of the five most common bots? Version 2 of this exhibit answers both under a pre-registered protocol ([METHODOLOGY-v2.md](METHODOLOGY-v2.md)), frozen by [seal/v2/seal.json](seal/v2/seal.json) and the tag `prereg-v2`, with the sealed run executed in CI on the pinned Linux platform. On 36 Mintlify catalog records from 7 operators, Ward clustering at k = 7 agrees with operator labels more than chance in both feature arms after Holm correction (identity_stripped ARI 0.1845, Holm p 0.0020; names_included ARI 0.1415, Holm p 0.0047), but both values are low in absolute terms: above chance, not recovery of operators. Descriptively, the five-bot allowlist covered a mean 83.0037 percent of Cloudflare-identified AI-bot requests in weeks 1-13 and 67.3315 percent in weeks 14-51. The v1 sealed result is superseded for interpretation by its audit ([DEVIATIONS.md](DEVIATIONS.md)).
+Does unsupervised clustering of catalogued AI-agent user-agent strings agree with the operators that publish them, and how much of Cloudflare-identified AI-bot traffic falls outside a fixed allowlist of the five most common bots? Version 2 of this exhibit answers both under a pre-registered protocol ([METHODOLOGY-v2.md](METHODOLOGY-v2.md)), frozen by [seal/v2/seal.json](seal/v2/seal.json) and the tag `prereg-v2`, with the sealed run executed in CI on the pinned Linux platform. On 36 Mintlify catalog records from 7 operators, Ward clustering at k = 7 agrees with operator labels more than chance in both feature arms after Holm correction (identity_stripped ARI 0.1845, Holm p 0.0020; names_included ARI 0.1415, Holm p 0.0047), but both values are low in absolute terms: above chance, not recovery of operators. Descriptively, the five-bot allowlist covered a mean 83.0037 percent of Cloudflare-identified AI-bot requests in weeks 1-13 and 67.3315 percent in weeks 14-51. Version 3 found the coverage drift persistent across all four quarters, and version 4, applying the same sealed protocol to the 2234-bot Radar catalog corpus, no longer rejects H0 (Holm p 0.1576 in both arms) while the exploratory drift extends to operator level (5.22 pp) but not to crawl-purpose mix (0.00 pp); the v1 sealed result is superseded for interpretation by its audit ([DEVIATIONS.md](DEVIATIONS.md)).
 
 </div>
 
@@ -24,7 +24,7 @@ Does unsupervised clustering of catalogued AI-agent user-agent strings agree wit
 - v1 (superseded): the v1 sealed outputs stay unchanged and verified by [integrity/v1.sha256](integrity/v1.sha256); a post-seal audit disclosed 16 deviations in [DEVIATIONS.md](DEVIATIONS.md). See [History](#history).
 - v3 (sealed result: read): [PROTOCOL_v3.md](PROTOCOL_v3.md) is frozen before the v3 data fetch and pinned by [seal/v3/seal.json](seal/v3/seal.json), which also pins the committed v2 sealed outputs so continuity is byte-for-byte. A fresh Radar retrieval of the frozen 51-week window is stored under [data/v3/](data/v3/) (fetch commit `70dcae1a45a52ac2be09ac840003a7324aa5a382`, 2026-12-21, 51 weeks, 54 series). The sealed run ([Sealed Run v3, CI run 50839734067](https://github.com/clouatre-labs/agent-traffic-clustering-exhibit/actions/runs/50839734067)) executed on `main` at the prereg commit `64d8301e2305f5a4b3090d89dd38f6ba08df651b`; its outputs are committed in [results/v3/sealed/](results/v3/sealed/) and [figures/v3/](figures/v3/), re-derived byte-for-byte by the CI v3 Re-derivation job. See [v3 sealed endpoints](#v3-sealed-endpoints).
 
-- v4 (pre-registered, fetch pending): [PROTOCOL_v4.md](PROTOCOL_v4.md) is frozen before any v4 fetch. Track A (public-data scale and taxonomy extension) only: one client-side-filtered `/radar/bots` catalog dump (limit=5000, offset-verified complete; the documented `botCategory`/`botOperator`/`botVerificationStatus` filters work live but are not sent, so the snapshot stays a single verbatim, sha256-pinnable dump), four weekly timeseries trees on a frozen 51-week window (2025-12-22 to 2026-12-07), the pinned ai-robots.txt corpus, the confirmatory v2 Ward/permutation/Holm protocol on the catalog UA corpus, exploratory operator-vs-bot-vs-purpose drift, and byte-for-byte continuity re-derivation of both the v2 and v3 sealed outputs. Track B (edge-log transfer test) is out of scope for v4: no local edge-log export exists. At freeze time, data lands under [data/v4/](data/v4/), `seal/v4/seal.json` is written, the tag `prereg-v4` is cut, and the CI sealed run produces results/v4/ and figures/v4/. Release mapping: v0.2.0 packages v2 and v3; the next release v0.3.0 packages v3 and v4 and will carry the new version DOI; the concept DOI [10.5281/zenodo.25487120](https://doi.org/10.5281/zenodo.25487120) continues to cite all versions.
+- v4 (sealed result: read): [PROTOCOL_v4.md](PROTOCOL_v4.md) is frozen before any v4 fetch and pinned by [seal/v4/seal.json](seal/v4/seal.json), which pins the committed v2 AND v3 sealed outputs so continuity is byte-for-byte. The checksummed retrieval is stored under [data/v4/](data/v4/) (fetch commit `23f3bf019c784321b4ca56c9ba029a23677218b7`, 2026-12-21): one verbatim `/radar/bots` catalog dump (limit=5000, 2234 bots, offset-verified complete; the documented `botCategory`/`botOperator`/`botVerificationStatus` filters work live but are not sent, so the snapshot stays a single sha256-pinnable dump; `limitPerGroup` is omitted for CRAWL_PURPOSE only, which rejects it with code 2001), four weekly timeseries trees plus a VERIFIED-operator variant on the frozen 51-week window (2025-12-22 to 2026-12-07), the CRAWL_REFER_RATIO descriptive pull, and the ai-robots.txt corpus pinned at commit `d63d4aa3ea10227f659b47ec11f51e14193571d7`. The sealed run ([Sealed Run v4, CI run 50892459091](https://github.com/clouatre-labs/agent-traffic-clustering-exhibit/actions/runs/50892459091)) executed on `main` after the seal was merged; its outputs are committed in [results/v4/sealed/](results/v4/sealed/) and [figures/v4/](figures/v4/). Track B (edge-log transfer test) is out of scope for v4: no local edge-log export exists. See [v4 sealed endpoints](#v4-sealed-endpoints). Release mapping: v0.2.0 packages v2 and v3 (v1 retained unchanged); v0.3.0 packages v2, v3, and v4 and carries version DOI [10.5281/zenodo.25504420](https://doi.org/10.5281/zenodo.25504420); the concept DOI [10.5281/zenodo.25487120](https://doi.org/10.5281/zenodo.25487120) continues to cite all versions.
 
 ## Corpora
 
@@ -79,6 +79,22 @@ Weekly shares are autocorrelated, so the Kendall p-value printed in findings.md 
 
 Reading: drift is not a one-quarter event; coverage fell in every quarter against a re-baselined reference, and two of three change points align with no frozen policy event.
 
+## v4 sealed endpoints
+
+*Table 5: Sealed v4 endpoints ([results/v4/sealed/findings.md](results/v4/sealed/findings.md)). Continuity is a byte-level check; the confirmatory layer reuses the v2 protocol on the Radar catalog corpus; drift endpoints are exploratory.*
+
+| Endpoint | Value |
+| --- | --- |
+| v2 and v3 continuity | all 5 committed v2 sealed outputs and all 3 committed v3 sealed outputs re-derived byte-for-byte identical |
+| Primary, identity_stripped (confirmatory) | ARI 0.0156, permutation p 0.1116, Holm p 0.1576: retain H0 (127 records, 922 patterned) |
+| Primary, names_included (confirmatory) | ARI 0.0243, permutation p 0.0788, Holm p 0.1576: retain H0 |
+| Template collisions | 8 colliding unique token sets covering 17 of 922 patterned records (913 unique token sets); largest collision 3 records |
+| ai-robots.txt arm (descriptive) | 216 records, 6 operators eligible at min class size 3, 0 matched to catalog bots by UA token overlap |
+| Top-5 concentration drift (exploratory, 5.0 pp) | USER_AGENT total 19.9585 pp (TRIP, TRIP, TRIP); BOT_OPERATOR 5.2192 pp (TRIP, HOLD, HOLD; VERIFIED variant identical); CRAWL_PURPOSE 0.0000 pp |
+| BotBase metadata (descriptive) | 2234 bots; accessLevel DIRECT 1807 / INTERMEDIARY 427; contentUse reference 1030 / immediate 806 / full 318 / null 80; 312 bots with multiple categories |
+
+Reading: on the larger catalog corpus the v2 protocol no longer rejects H0, so the v2 above-chance agreement does not scale to 2234 catalog records under the same parameters; the exploratory drift finding extends from user-agent to operator level (both trip the 5.0 pp threshold) but not to crawl-purpose mix (flat at 100 percent top-5 concentration, a degenerate series).
+
 ## Figures
 
 ![Histogram per arm of the 10000 permutation-null ARIs with the observed Ward ARI and the null 95th percentile marked](figures/v2/fig1-primary-ari-null.png)
@@ -92,6 +108,10 @@ Reading: drift is not a one-quarter event; coverage fell in every quarter agains
 ![Two-dimensional PCA of each arm, points colored by Ward cluster at k = 7 and shaped by operator](figures/v2/fig3-pca-ward-clusters.png)
 
 *Figure 3: 2-D PCA per arm, colored by Ward cluster at k = 7, operator as marker shape. Records with identical token bags overplot: the identity_stripped panel shows about 14 positions for 36 records, a stacked marker shows only the last-drawn operator, and cluster colors are not comparable across panels.*
+
+![Weekly top-5 concentration per series with quarter boundaries and drift trips marked](figures/v4/fig1-top5-concentration-drift.png)
+
+*Figure 4: sealed v4 top-5 concentration per series (USER_AGENT, BOT_OPERATOR with its VERIFIED variant, CRAWL_PURPOSE) over the frozen 51-week window, with quarter boundaries and 5.0 pp drift trips marked. USER_AGENT trips in all three out-of-sample quarters; CRAWL_PURPOSE is degenerate at 100 percent.*
 
 ![Weekly Radar allowlist coverage over 51 weeks with quarter boundaries, drift trips, and change points marked](figures/v3/fig1-radar-coverage-backtest.png)
 
@@ -125,8 +145,9 @@ Not evaluable in v2: header-presence, request-cadence, signature-conflict, and i
 | v3 sealed run | Do the drift backtest, change-point dating, and operator-vs-category tests read? | complete, CI run 50839734067 | [results/v3/sealed/](results/v3/sealed/), [figures/v3/](figures/v3/) |
 
 | v4 protocol (#v4) | Is the v4 protocol frozen before any new data fetch? | complete | [PROTOCOL_v4.md](PROTOCOL_v4.md) |
-| v4 retrieval | Is the catalog, timeseries, and ai-robots.txt retrieval pinned? | pending, at freeze time | [data/v4/](data/v4/) |
-| v4 pre-registration | Is the v4 analysis sealed before the run? | pending, at freeze time | `seal/v4/seal.json`, tag `prereg-v4` |
+| v4 retrieval | Is the catalog, timeseries, and ai-robots.txt retrieval pinned? | complete, fetch commit `23f3bf019c784321b4ca56c9ba029a23677218b7` | [data/v4/](data/v4/) |
+| v4 pre-registration | Is the v4 analysis sealed before the run? | complete, tag `prereg-v4` | [seal/v4/seal.json](seal/v4/seal.json) |
+| v4 sealed run | Does the confirmatory replication, drift panel, and v2/v3 continuity read? | complete, CI run 50892459091 | [results/v4/sealed/](results/v4/sealed/), [figures/v4/](figures/v4/) |
 
 ## Repository Layout
 

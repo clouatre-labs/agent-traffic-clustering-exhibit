@@ -32,6 +32,9 @@ and the methodology in `METHODOLOGY.md` are immutable after the seal: never edit
   `results/v4/`, or `figures/v4/` to change a result. Never send server-side `/radar/bots` query
   filters (silently ignored) and never use the deprecated lowercase
   `timeseries_groups/user_agent` path or the `botKind` filter.
+  The v4 sealed run executed once in CI (run 50892459091) after the seal was merged; its
+  outputs are committed under `results/v4/sealed/` and `figures/v4/` and must never be
+  regenerated outside the sealed-run workflow.
 
 ## Layout
 
