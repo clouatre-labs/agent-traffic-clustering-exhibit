@@ -254,19 +254,31 @@ def co_primary(seal):
 
 
 def make_figures(fit_by_corpus, co_primary_data):
+    """Regenerate the three sealed figures in the house exhibit style.
+
+    Every value drawn is read from the fitted state over committed raw records
+    (``results/raw/``); nothing is typed in by hand. Regenerate with:
+        uv run python scripts/analyze.py --sealed-run
+    Okabe-Ito palette; deterministic layout (no randomness).
+    """
     import matplotlib
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from sklearn.decomposition import PCA
 
+    BLUE, ORANGE, GREEN, VERMILION = "#0072B2", "#E69F00", "#009E73", "#D55E00"
+    CLUSTER_COLORS = [BLUE, ORANGE, GREEN, VERMILION, "#CC79A7", "#56B4E9", "#F0E442"]
+
     figures_dir = REPO_ROOT / "figures"
     figures_dir.mkdir(exist_ok=True)
-
-    # Figure 1: 2-D PCA cluster map per corpus.
     corpora = sorted(fit_by_corpus)
-    fig, axes = plt.subplots(1, len(corpora), figsize=(6 * len(corpora), 5), squeeze=False)
     markers = "o s D ^ v P X *".split()
+
+    # Figure 1: 2-D PCA cluster map per corpus, legends outside the axes.
+    fig, axes = plt.subplots(
+        1, len(corpora), figsize=(4.6 * len(corpora) + 2.6, 4.8), squeeze=False
+    )
     for ax, name in zip(axes[0], corpora):
         state = fit_by_corpus[name]
         proj = PCA(n_components=2, random_state=0).fit_transform(state["space"])
@@ -284,49 +296,105 @@ def make_figures(fit_by_corpus, co_primary_data):
                     ax.scatter(
                         proj[idx, 0],
                         proj[idx, 1],
-                        c=f"C{cluster}",
+                        c=CLUSTER_COLORS[cluster % len(CLUSTER_COLORS)],
                         marker=marker_of[op],
                         label=op if cluster == clusters[idx[0]] else None,
                         edgecolors="k",
-                        linewidths=0.5,
-                        s=60,
+                        linewidths=0.4,
+                        s=26,
                     )
-        ax.set_title(f"{name} (k={state['k']})")
-        ax.set_xlabel("PC1")
-        ax.set_ylabel("PC2")
-        ax.legend(fontsize=7, loc="best")
-    fig.suptitle("Predicted clusters in 2-D PCA of the pinned primary space")
-    fig.tight_layout()
+        ax.set_title(f"{name} (k={state['k']})", fontsize=10, loc="left")
+        ax.set_xlabel("PC1", fontsize=9)
+        ax.set_ylabel("PC2", fontsize=9)
+        ax.tick_params(labelsize=8.5)
+        ax.grid(True, linestyle="--", alpha=0.4, zorder=0)
+        ax.set_axisbelow(True)
+        ncol = 1 if len(operators) <= 12 else 3
+        ax.legend(
+            fontsize=6 if ncol > 1 else 8,
+            loc="upper left",
+            bbox_to_anchor=(1.01, 1.0),
+            frameon=False,
+            ncol=ncol,
+            handletextpad=0.3,
+            columnspacing=0.8,
+            title="operator",
+            title_fontsize=7.5,
+        )
+    fig.suptitle(
+        "Predicted clusters in 2-D PCA of the pinned primary space",
+        fontsize=11,
+        fontweight="bold",
+    )
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    fig.text(
+        0.5,
+        0.005,
+        "Color = predicted k-means cluster; shape = known operator label. "
+        "Regenerated from committed raw records by scripts/analyze.py --sealed-run.",
+        ha="center",
+        fontsize=7.5,
+        color="#555555",
+    )
     fig.savefig(figures_dir / "fig1-pca-cluster-map.png", dpi=150)
     plt.close(fig)
 
     # Figure 2: allowlist coverage vs long-tail share over the Radar window.
-    fig, ax = plt.subplots(figsize=(8, 5))
+    fig, ax = plt.subplots(figsize=(8, 4.6))
     weeks = co_primary_data["weeks"]
     x = range(len(weeks))
+    inside = co_primary_data["inside_allowlist"]
+    outside = co_primary_data["outside_allowlist"]
+    ax.bar(x, inside, color=BLUE, width=0.62, zorder=3, label="inside pinned top-5 allowlist")
     ax.bar(
         x,
-        co_primary_data["inside_allowlist"],
-        label="inside pinned top-5 allowlist",
-    )
-    ax.bar(
-        x,
-        co_primary_data["outside_allowlist"],
-        bottom=co_primary_data["inside_allowlist"],
+        outside,
+        bottom=inside,
+        color=ORANGE,
+        width=0.62,
+        zorder=3,
         label="outside allowlist (long tail)",
     )
+    for xi, (i_val, o_val) in enumerate(zip(inside, outside)):
+        ax.text(xi, i_val / 2, f"{i_val:.1%}", ha="center", va="center", fontsize=8.5, color="white")
+        ax.text(
+            xi,
+            i_val + o_val / 2,
+            f"{o_val:.1%}",
+            ha="center",
+            va="center",
+            fontsize=8.5,
+            color="white",
+        )
     ax.set_xticks(list(x))
-    ax.set_xticklabels(weeks, rotation=30, ha="right", fontsize=8)
-    ax.set_ylabel("fraction of request volume")
+    ax.set_xticklabels(weeks, fontsize=9)
+    ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
+    ax.set_yticklabels(["0%", "25%", "50%", "75%", "100%"], fontsize=8.5)
+    ax.set_ylabel("fraction of request volume", fontsize=9)
     ax.set_ylim(0, 1)
-    ax.set_title("Allowlist coverage versus long-tail share, per Radar week")
-    ax.legend()
+    ax.set_title(
+        "Allowlist coverage versus long-tail share, per Radar week",
+        fontsize=10.5,
+        loc="left",
+    )
+    ax.yaxis.grid(True, linestyle="--", alpha=0.4, zorder=0)
+    ax.set_axisbelow(True)
+    ax.legend(fontsize=8.5, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2, frameon=False)
     fig.tight_layout()
+    fig.text(
+        0.99,
+        0.005,
+        "Values from results/sealed-endpoints.json (co_primary); "
+        "regenerated by scripts/analyze.py --sealed-run.",
+        ha="right",
+        fontsize=7,
+        color="#555555",
+    )
     fig.savefig(figures_dir / "fig2-allowlist-coverage.png", dpi=150)
     plt.close(fig)
 
-    # Figure 3: header-signature heatmap per cluster (corpora with true bits).
-    fig, axes = plt.subplots(1, len(corpora), figsize=(6 * len(corpora), 4), squeeze=False)
+    # Figure 3: header-signature heatmap per cluster, annotated cells.
+    fig, axes = plt.subplots(1, len(corpora), figsize=(3.9 * len(corpora), 4.4), squeeze=False)
     for ax, name in zip(axes[0], corpora):
         state = fit_by_corpus[name]
         clusters = sorted(set(state["labels"]["kmeans"]))
@@ -339,14 +407,43 @@ def make_figures(fit_by_corpus, co_primary_data):
                     for bit in HEADER_BITS
                 ]
             )
-        ax.imshow(grid, cmap="Blues", vmin=0, vmax=1, aspect="auto")
+        vmax = max(max(row) for row in grid) or 1.0
+        image = ax.imshow(grid, cmap="Blues", vmin=0, vmax=vmax, aspect="auto")
+        for r in range(len(grid)):
+            for c in range(len(HEADER_BITS)):
+                val = grid[r][c]
+                ax.text(
+                    c,
+                    r,
+                    f"{val:.2f}",
+                    ha="center",
+                    va="center",
+                    fontsize=8,
+                    color="white" if val > 0.6 * vmax else "#333333",
+                )
         ax.set_xticks(range(len(HEADER_BITS)))
         ax.set_xticklabels(HEADER_BITS, rotation=30, ha="right", fontsize=8)
         ax.set_yticks(range(len(clusters)))
-        ax.set_yticklabels([f"cluster {c}" for c in clusters])
-        ax.set_title(name)
-    fig.suptitle("Header-presence signature per cluster (fraction of records with bit set)")
-    fig.tight_layout()
+        ax.set_yticklabels([f"cluster {c}" for c in clusters], fontsize=8.5)
+        ax.set_title(name, fontsize=10, loc="left")
+        ax.tick_params(length=0)
+        for spine in ax.spines.values():
+            spine.set_visible(False)
+    fig.suptitle(
+        "Header-presence signature per cluster (fraction of records with bit set)",
+        fontsize=11,
+        fontweight="bold",
+    )
+    fig.tight_layout(rect=(0, 0.10, 1, 1))
+    fig.text(
+        0.5,
+        0.015,
+        "Radar aggregates do not expose header presence (uniform zeros). "
+        "Values from committed raw records; regenerated by scripts/analyze.py --sealed-run.",
+        ha="center",
+        fontsize=7,
+        color="#555555",
+    )
     fig.savefig(figures_dir / "fig3-header-signature-heatmap.png", dpi=150)
     plt.close(fig)
 
