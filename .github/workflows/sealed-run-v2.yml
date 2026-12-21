@@ -1,0 +1,37 @@
+name: Sealed Run v2
+
+# The only sanctioned v2 agreement path: runs scripts/v2/analyze.py --sealed-run on the
+# pinned platform after seal/v2/seal.json verifies. This file is pinned by the seal.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sealed-run:
+    name: Sealed Run v2
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Install locked dependencies
+        run: uv sync --locked
+      - name: Verify seal v2
+        run: uv run --locked python -m scripts.v2.seal --verify
+      - name: Sealed run
+        run: uv run --locked python -m scripts.v2.analyze --sealed-run
+      - name: Upload sealed outputs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: v2-sealed-run
+          path: |
+            results/v2/sealed
+            figures/v2
+          retention-days: 90
+          if-no-files-found: error
