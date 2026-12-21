@@ -1,0 +1,25 @@
+{
+  "mintlify": {
+    "commit": "ee1bc00a8c11086c5ddd853f871b8434f8531d0c",
+    "file": "data/agents.json",
+    "path": "seal/artifacts/mintlify_agents.json",
+    "repo": "mintlify/agent-traffic",
+    "sha256": "64bb2b241797d3645f210541fc5d46777af6759a383d9033e8cacf59fdf91800"
+  },
+  "radar": {
+    "endpoint": "https://api.cloudflare.com/client/v4/radar/ai/bots/timeseries_groups/user_agent",
+    "fetched_at": "2026-12-21T01:30:15Z",
+    "params": {
+      "aggInterval": "1w",
+      "dateEnd": "2026-12-14T00:00:00Z",
+      "dateStart": "2025-12-22T00:00:00Z",
+      "format": "json",
+      "limitPerGroup": "100",
+      "normalization": "PERCENTAGE"
+    },
+    "path": "data/v2/radar_user_agent_weekly.json",
+    "series_count": 54,
+    "sha256": "63eea5de151d241372fe3ccf9a999947c745e604b57dc1011636a1d3fa36e499",
+    "weeks_kept": 51
+  }
+}

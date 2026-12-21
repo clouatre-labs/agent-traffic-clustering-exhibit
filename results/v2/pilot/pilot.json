@@ -1,0 +1,216 @@
+{
+  "arms": {
+    "identity_stripped": {
+      "dbscan": {
+        "eps": 0.6296288975,
+        "eps_rule": "q0.10 nonzero pairwise distances",
+        "min_samples": 3
+      },
+      "distance_quantiles": {
+        "q0.00": 0.0,
+        "q0.10": 0.0,
+        "q0.25": 0.6296288975,
+        "q0.50": 0.9161089112,
+        "q0.75": 1.4142135624,
+        "q0.90": 1.4142135624,
+        "q1.00": 1.4142135624
+      },
+      "distinct_vectors": 14,
+      "empty_bags": 8,
+      "fit_cluster_counts_k7": {
+        "dbscan": 3,
+        "kmeans": 7,
+        "ward": 7
+      },
+      "silhouette_curve_ward": {
+        "10": 0.7274931724,
+        "11": 0.738886379,
+        "12": 0.7465540443,
+        "2": 0.6242112905,
+        "3": 0.5820217803,
+        "4": 0.5738097158,
+        "5": 0.6008517106,
+        "6": 0.6433029286,
+        "7": 0.6893448068,
+        "8": 0.7015235174,
+        "9": 0.7140848035
+      },
+      "silhouette_k_star": 12,
+      "vocabulary_size": 33
+    },
+    "names_included": {
+      "dbscan": {
+        "eps": 0.770030557,
+        "eps_rule": "q0.10 nonzero pairwise distances",
+        "min_samples": 3
+      },
+      "distance_quantiles": {
+        "q0.00": 0.3535533906,
+        "q0.10": 0.770030557,
+        "q0.25": 0.9128709292,
+        "q0.50": 1.1694205693,
+        "q0.75": 1.4142135624,
+        "q0.90": 1.4142135624,
+        "q1.00": 1.4142135624
+      },
+      "distinct_vectors": 36,
+      "empty_bags": 0,
+      "fit_cluster_counts_k7": {
+        "dbscan": 1,
+        "kmeans": 7,
+        "ward": 7
+      },
+      "silhouette_curve_ward": {
+        "10": 0.0934036037,
+        "11": 0.0934036037,
+        "12": 0.094997344,
+        "2": 0.2173793037,
+        "3": 0.1797149834,
+        "4": 0.0932042998,
+        "5": 0.0934036037,
+        "6": 0.0934036037,
+        "7": 0.0934036037,
+        "8": 0.0934036037,
+        "9": 0.0934036037
+      },
+      "silhouette_k_star": 2,
+      "vocabulary_size": 94
+    }
+  },
+  "counts": {
+    "class_sizes": {
+      "Amazon": 9,
+      "Anthropic": 4,
+      "Google": 10,
+      "Meta": 4,
+      "Mistral": 3,
+      "Moonshot AI": 3,
+      "OpenAI": 3
+    },
+    "min_class_size": 3,
+    "n_classes": 7,
+    "n_records": 36
+  },
+  "gates": {
+    "identity_stripped.distances_not_all_equal": true,
+    "identity_stripped.fits_non_empty": true,
+    "identity_stripped.max_distance_le_sqrt2": true,
+    "identity_stripped.silhouette_range": true,
+    "min_class_size": true,
+    "n_classes": true,
+    "n_labels_lt_n_records": true,
+    "n_records": true,
+    "names_included.distances_not_all_equal": true,
+    "names_included.fits_non_empty": true,
+    "names_included.max_distance_le_sqrt2": true,
+    "names_included.silhouette_range": true,
+    "radar_allowlist": true,
+    "radar_weeks": true
+  },
+  "radar": {
+    "allowlist": [
+      {
+        "mean_share_weeks_1_13": 36.2009246923,
+        "user_agent": "Googlebot"
+      },
+      {
+        "mean_share_weeks_1_13": 13.0476415385,
+        "user_agent": "Meta-ExternalAgent"
+      },
+      {
+        "mean_share_weeks_1_13": 12.6840371538,
+        "user_agent": "GPTBot"
+      },
+      {
+        "mean_share_weeks_1_13": 11.6826091538,
+        "user_agent": "ClaudeBot"
+      },
+      {
+        "mean_share_weeks_1_13": 9.3884963846,
+        "user_agent": "Bingbot"
+      }
+    ],
+    "allowlist_rule": "top-5 user agents by mean weekly share, weeks 1-13",
+    "allowlist_weeks": [
+      "2025-12-22T00:00:00Z",
+      "2026-03-16T00:00:00Z"
+    ],
+    "n_series": 54,
+    "n_weeks": 51
+  },
+  "stoplist": [
+    "agent",
+    "agentcore",
+    "amazon",
+    "amazon-agentcore-browser",
+    "amazon-bedrock-kb",
+    "amazon-kendra",
+    "amazon-qbusiness",
+    "amazon-quick",
+    "amazonbot",
+    "amzn",
+    "amzn-searchbot",
+    "amzn-user",
+    "anthropic",
+    "antigravity",
+    "bases",
+    "bedrock",
+    "browser",
+    "business",
+    "chatgpt",
+    "chatgpt-user",
+    "claude",
+    "claude-code",
+    "claude-searchbot",
+    "claude-user",
+    "claudebot",
+    "cloudvertexbot",
+    "code",
+    "deep",
+    "externalagent",
+    "externalfetcher",
+    "facebookbot",
+    "feedfetcher",
+    "feedfetcher-google",
+    "gemini",
+    "gemini-cli",
+    "gemini-deep-research",
+    "google",
+    "google-agent",
+    "google-cloudvertexbot",
+    "google-inspectiontool",
+    "google-notebooklm",
+    "googlebot",
+    "googleother",
+    "gptbot",
+    "index",
+    "inspectiontool",
+    "kendra",
+    "kimi",
+    "kimi-searchbot",
+    "kimi-user",
+    "kimibot",
+    "kiro",
+    "knowledge",
+    "meta",
+    "meta-externalagent",
+    "meta-externalfetcher",
+    "meta-webindexer",
+    "mistral",
+    "mistralai",
+    "mistralai-index",
+    "mistralai-training",
+    "mistralai-user",
+    "moonshot",
+    "notebooklm",
+    "oai-searchbot",
+    "openai",
+    "qbusiness",
+    "quick",
+    "research",
+    "searchbot",
+    "training",
+    "user",
+    "webindexer"
+  ]
+}
