@@ -48,24 +48,24 @@ Not evaluable: the header block and the impersonation endpoint. Neither corpus h
 ## Primary endpoints (Mintlify, one per arm)
 
 - Clustering: Ward agglomerative clustering (scikit-learn 1.7.2, Euclidean) at k = number of operator classes (7).
-- Statistic: adjusted Rand index (ARI) between the Ward partition and the operator labels.
-- Null: 10,000 label permutations drawn with `numpy.random.default_rng(0)`; one-sided p = (1 + count of permuted ARI >= observed ARI) / (1 + 10,000).
-- Multiplicity: Holm over the 2 arms at family-wise alpha 0.05.
-- Effect context: the 95th percentile of the permutation ARIs is reported next to each observed ARI.
+- Statistic: adjusted Rand index (ARI) between the Ward partition and the operator labels, computed with `sklearn.metrics.adjusted_rand_score`.
+- Null: records are ordered by agent id ascending. One generator `rng = numpy.random.default_rng(0)` draws 10,000 permuted label vectors as `rng.permutation(labels)` in sequence; the 10,000 vectors are generated once and shared by both arms and by the descriptive families. One-sided p = (1 + #{null ARI >= observed ARI}) / (1 + 10000).
+- Multiplicity: Holm step-down over the 2 arm p-values at family-wise alpha 0.05.
+- Effect context: the null 95th percentile, `numpy.quantile(null, 0.95, method="linear")`, is reported next to each observed ARI.
 
 Ward is deterministic and does not depend on the silhouette argmax, which flipped across platforms in v1 (D16).
 
 ## Descriptive endpoints (Mintlify, no inference)
 
 - Silhouette curve of Ward fits over k = 2..12 and k* = argmax (ties to the smaller k).
-- k-means (`random_state=0`, `n_init=10`) and DBSCAN at k = 7 and at k*, with ARI against labels reported as descriptive.
-- DBSCAN `eps` per arm = 0.10 quantile of the nonzero pairwise Euclidean distances of that arm, `min_samples=3`; the value is recorded by the pilot and sealed.
+- k-means (`random_state=0`, `n_init=10`) at k = 7 and at k*, with ARI against labels reported as descriptive.
+- DBSCAN takes no k: it is fit once per arm with the pilot-recorded `eps` and `min_samples=3`, descriptive only. `eps` per arm = 0.10 quantile of the nonzero pairwise Euclidean distances of that arm; the value is recorded by the pilot and sealed. For descriptive ARI, each DBSCAN noise point (label -1) is its own singleton cluster.
 
 ## Radar descriptive endpoints
 
 - Allowlist (out of sample): the top 5 user agents by mean weekly share over weeks 1-13, ties broken by name. The pilot records it with the weeks 1-13 means only.
 - Coverage: weekly summed share of the allowlist on weeks 14-51, with weeks 1-13 reported for in-sample contrast. Long-tail share = 100 minus coverage.
-- Change points: binary segmentation on the weeks 14-51 long-tail series (n = 38) with a mean-shift squared-error cost, penalty 2 sigma^2 ln(n), sigma = MAD of first differences / (0.6745 sqrt(2)), minimum segment 4 weeks, at most 3 change points, implemented in numpy (no new dependency).
+- Change points: binary segmentation on the weeks 14-51 long-tail share series, implemented in numpy (no new dependency). Cost = sum of squared deviations from the segment mean; candidate splits leave at least 4 weeks on each side; at each step, split the segment whose best split gives the largest cost reduction, and accept it only if the reduction exceeds penalty = 2 sigma^2 ln(n), where n is the series length (38). sigma = median(|d - median(d)|) / (0.6745 sqrt(2)), where d is the first differences of the series. Stop at 3 change points or when no split exceeds the penalty.
 - Trend: Theil-Sen slope with Kendall tau (scipy 1.18.1) on the weeks 14-51 long-tail series. Weekly shares are autocorrelated, so the Kendall p-value is nominal and descriptive only.
 
 ## Platform
