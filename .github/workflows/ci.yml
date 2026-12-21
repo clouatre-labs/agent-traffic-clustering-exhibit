@@ -87,7 +87,7 @@ jobs:
       - name: Set up uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Validate CITATION.cff
-        run: uvx cffconvert --validate
+        run: uvx cffconvert@2.0.0 --validate
       - name: Validate .zenodo.json
         run: python3 -m json.tool .zenodo.json > /dev/null
 
