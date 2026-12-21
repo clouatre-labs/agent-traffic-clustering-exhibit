@@ -1,0 +1,155 @@
+{
+  "request": {
+    "api": "https://api.cloudflare.com/client/v4",
+    "endpoint": "https://api.cloudflare.com/client/v4/radar/bots/{slug}",
+    "fetch_commit": "23f3bf019c784321b4ca56c9ba029a23677218b7",
+    "fetched_at": "2026-12-21T20:24:14Z",
+    "params": {
+      "slugs": [
+        "10moibot",
+        "2checkout",
+        "360monitoring",
+        "37auditsbot",
+        "3dprint-prices"
+      ]
+    }
+  },
+  "response": [
+    {
+      "errors": [],
+      "result": {
+        "bot": {
+          "accessLevel": "DIRECT",
+          "categories": [
+            "ACADEMIC_RESEARCH"
+          ],
+          "category": "ACADEMIC_RESEARCH",
+          "contentUse": "reference",
+          "description": "Crawler of 10moi.ma, a Moroccan price comparison site. Obeys robots.txt and Crawl-delay. Signed with Web Bot Auth.",
+          "documentationUrl": "https://10moi.ma/bot/",
+          "kind": "BOT",
+          "name": "10moiBot",
+          "operator": "10moi.ma",
+          "operatorUrl": "https://10moi.ma/bot/",
+          "operatorWebsiteUrl": null,
+          "signatureAgentUrl": "https://10moi.ma/.well-known/http-message-signatures-directory",
+          "slug": "10moibot",
+          "userAgentPatterns": [],
+          "userAgents": []
+        }
+      },
+      "success": true
+    },
+    {
+      "errors": [],
+      "result": {
+        "bot": {
+          "accessLevel": "DIRECT",
+          "categories": [
+            "MONITORING_AND_ANALYTICS"
+          ],
+          "category": "MONITORING_AND_ANALYTICS",
+          "contentUse": "immediate",
+          "description": "2Checkout Payment Platform's webhooks integration for notifying websites about payment events. Now operated by Verifone.",
+          "documentationUrl": "https://knowledgecenter.2checkout.com/API-Integration/Webhooks/",
+          "kind": "BOT",
+          "name": "2checkout",
+          "operator": "Verifone",
+          "operatorUrl": "https://knowledgecenter.2checkout.com/API-Integration/Webhooks/",
+          "operatorWebsiteUrl": "https://knowledgecenter.2checkout.com",
+          "signatureAgentUrl": null,
+          "slug": "2checkout",
+          "userAgentPatterns": [
+            "2checkout"
+          ],
+          "userAgents": [
+            "2checkout"
+          ]
+        }
+      },
+      "success": true
+    },
+    {
+      "errors": [],
+      "result": {
+        "bot": {
+          "accessLevel": "DIRECT",
+          "categories": [
+            "MONITORING_AND_ANALYTICS"
+          ],
+          "category": "MONITORING_AND_ANALYTICS",
+          "contentUse": "immediate",
+          "description": "Empowering Developers to Monitor Sites & Servers, Easily",
+          "documentationUrl": "https://docs.360monitoring.com/docs/monitoring-bot-and-cloudflare-settings",
+          "kind": "BOT",
+          "name": "360Monitoring",
+          "operator": "360Monitoring",
+          "operatorUrl": "https://docs.360monitoring.com/docs/monitoring-bot-and-cloudflare-settings",
+          "operatorWebsiteUrl": "https://docs.360monitoring.com",
+          "signatureAgentUrl": null,
+          "slug": "360monitoring",
+          "userAgentPatterns": [
+            "monitoring360"
+          ],
+          "userAgents": [
+            "user_agent",
+            "monitoring360"
+          ]
+        }
+      },
+      "success": true
+    },
+    {
+      "errors": [],
+      "result": {
+        "bot": {
+          "accessLevel": "DIRECT",
+          "categories": [
+            "MONITORING_AND_ANALYTICS",
+            "SEARCH_ENGINE_OPTIMIZATION",
+            "SECURITY"
+          ],
+          "category": "MONITORING_AND_ANALYTICS",
+          "contentUse": "immediate",
+          "description": "37 Audits automatically checks websites for AI readiness, security, performance, resilience, and SEO issues.",
+          "documentationUrl": "https://www.37audits.com/bot",
+          "kind": "BOT",
+          "name": "37AuditsBot",
+          "operator": "37 Audits",
+          "operatorUrl": "https://www.37audits.com/bot",
+          "operatorWebsiteUrl": null,
+          "signatureAgentUrl": "https://www.37audits.com/.well-known/http-message-signatures-directory",
+          "slug": "37auditsbot",
+          "userAgentPatterns": [],
+          "userAgents": []
+        }
+      },
+      "success": true
+    },
+    {
+      "errors": [],
+      "result": {
+        "bot": {
+          "accessLevel": "DIRECT",
+          "categories": [
+            "ACADEMIC_RESEARCH"
+          ],
+          "category": "ACADEMIC_RESEARCH",
+          "contentUse": "reference",
+          "description": "Price tracker for 3dprint.sid.ro: reads public product pages of Romanian 3D printing shops, obeys robots.txt",
+          "documentationUrl": "https://3dprint.sid.ro/bot",
+          "kind": "BOT",
+          "name": "3dprint-prices",
+          "operator": "3dprint.sid.ro",
+          "operatorUrl": "https://3dprint.sid.ro/bot",
+          "operatorWebsiteUrl": null,
+          "signatureAgentUrl": "https://3dprint.sid.ro/.well-known/http-message-signatures-directory",
+          "slug": "3dprint-prices",
+          "userAgentPatterns": [],
+          "userAgents": []
+        }
+      },
+      "success": true
+    }
+  ]
+}

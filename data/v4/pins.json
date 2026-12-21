@@ -1,0 +1,143 @@
+{
+  "ai_robots_robots.json": {
+    "blob": "c0e46dc96b41318abb56858dec97711877dfed3d",
+    "commit": "d63d4aa3ea10227f659b47ec11f51e14193571d7",
+    "path": "data/v4/ai_robots_robots.json",
+    "remote": "robots.json",
+    "sha256": "e1b71444706ba366146a5cad0dc86a64d21634b42f5f3fd0a441db66aa713efd"
+  },
+  "ai_robots_table.md": {
+    "blob": null,
+    "commit": "d63d4aa3ea10227f659b47ec11f51e14193571d7",
+    "path": "data/v4/ai_robots_table.md",
+    "remote": "table-of-bot-metrics.md",
+    "sha256": "f4298a5aeedfa2141d9516cd2cc5e8eda36aa62f5e232beb6bc37052e30ba012"
+  },
+  "radar_bots_catalog.json": {
+    "bot_count": 2234,
+    "endpoint": "https://api.cloudflare.com/client/v4/radar/bots",
+    "fetch_commit": "23f3bf019c784321b4ca56c9ba029a23677218b7",
+    "fetched_at": "2026-12-21T20:24:14Z",
+    "params": {
+      "limit": "5000"
+    },
+    "path": "data/v4/radar_bots_catalog.json",
+    "sha256": "103299ad7f1c5212ab590c81b0e33529a492ed9fa270f05eb21215a524ceff91"
+  },
+  "radar_bots_detail.json": {
+    "endpoint": "https://api.cloudflare.com/client/v4/radar/bots/{slug}",
+    "fetch_commit": "23f3bf019c784321b4ca56c9ba029a23677218b7",
+    "fetched_at": "2026-12-21T20:24:14Z",
+    "params": {
+      "slugs": [
+        "10moibot",
+        "2checkout",
+        "360monitoring",
+        "37auditsbot",
+        "3dprint-prices"
+      ]
+    },
+    "path": "data/v4/radar_bots_detail.json",
+    "sha256": "cb836ac3d7b88f3ec8e1917ba77b6a3add44df3fac756ae9930fbc6bb74b7767"
+  },
+  "radar_refer_ratio.json": {
+    "endpoint": "https://api.cloudflare.com/client/v4/radar/bots/crawlers/summary/CRAWL_REFER_RATIO",
+    "fetch_commit": "23f3bf019c784321b4ca56c9ba029a23677218b7",
+    "fetched_at": "2026-12-21T20:24:14Z",
+    "params": {
+      "dateRange": "7d"
+    },
+    "path": "data/v4/radar_refer_ratio.json",
+    "sha256": "ee95720fafd9f51d21d22b3de79caf58174c5b9725bdd770a881955038f0af9c"
+  },
+  "radar_timeseries_bot.json": {
+    "endpoint": "https://api.cloudflare.com/client/v4/radar/bots/timeseries_groups/BOT",
+    "fetch_commit": "23f3bf019c784321b4ca56c9ba029a23677218b7",
+    "fetched_at": "2026-12-21T20:24:14Z",
+    "lastUpdated": "2026-12-21T11:30:00Z",
+    "params": {
+      "aggInterval": "1w",
+      "dateEnd": "2026-12-07T00:00:00Z",
+      "dateStart": "2025-12-22T00:00:00Z",
+      "format": "json",
+      "limitPerGroup": "100",
+      "normalization": "PERCENTAGE"
+    },
+    "path": "data/v4/radar_timeseries_bot.json",
+    "series_count": 100,
+    "sha256": "69c1b0e4e57066814d58b2657aec50d906ab15d5a43bcdc94bc438aa878c14ff",
+    "weeks_kept": 51
+  },
+  "radar_timeseries_bot_operator.json": {
+    "endpoint": "https://api.cloudflare.com/client/v4/radar/bots/timeseries_groups/BOT_OPERATOR",
+    "fetch_commit": "23f3bf019c784321b4ca56c9ba029a23677218b7",
+    "fetched_at": "2026-12-21T20:24:14Z",
+    "lastUpdated": "2026-12-21T11:30:00Z",
+    "params": {
+      "aggInterval": "1w",
+      "dateEnd": "2026-12-07T00:00:00Z",
+      "dateStart": "2025-12-22T00:00:00Z",
+      "format": "json",
+      "limitPerGroup": "100",
+      "normalization": "PERCENTAGE"
+    },
+    "path": "data/v4/radar_timeseries_bot_operator.json",
+    "series_count": 100,
+    "sha256": "a05c7a1e5da232ab8b8f3f2a9485a819b2c61055fea4be431d4cef91fae5a7e3",
+    "weeks_kept": 51
+  },
+  "radar_timeseries_bot_operator_verified.json": {
+    "endpoint": "https://api.cloudflare.com/client/v4/radar/bots/timeseries_groups/BOT_OPERATOR",
+    "fetch_commit": "23f3bf019c784321b4ca56c9ba029a23677218b7",
+    "fetched_at": "2026-12-21T20:24:14Z",
+    "lastUpdated": "2026-12-21T11:30:00Z",
+    "params": {
+      "aggInterval": "1w",
+      "botVerificationStatus": "VERIFIED",
+      "dateEnd": "2026-12-07T00:00:00Z",
+      "dateStart": "2025-12-22T00:00:00Z",
+      "format": "json",
+      "limitPerGroup": "100",
+      "normalization": "PERCENTAGE"
+    },
+    "path": "data/v4/radar_timeseries_bot_operator_verified.json",
+    "series_count": 100,
+    "sha256": "835fd4b10cb1cba03d7a2c380def0c89fb612897b87960abada1323484c5f0cc",
+    "weeks_kept": 51
+  },
+  "radar_timeseries_crawl_purpose.json": {
+    "endpoint": "https://api.cloudflare.com/client/v4/radar/ai/bots/timeseries_groups/CRAWL_PURPOSE",
+    "fetch_commit": "23f3bf019c784321b4ca56c9ba029a23677218b7",
+    "fetched_at": "2026-12-21T20:24:14Z",
+    "lastUpdated": "2026-12-21T11:30:00Z",
+    "params": {
+      "aggInterval": "1w",
+      "dateEnd": "2026-12-07T00:00:00Z",
+      "dateStart": "2025-12-22T00:00:00Z",
+      "format": "json",
+      "normalization": "PERCENTAGE"
+    },
+    "path": "data/v4/radar_timeseries_crawl_purpose.json",
+    "series_count": 5,
+    "sha256": "5c297ee539f667daa022c7dbc34ce55545b5b6721822775c970dcfb6bda8b35a",
+    "weeks_kept": 51
+  },
+  "radar_timeseries_user_agent.json": {
+    "endpoint": "https://api.cloudflare.com/client/v4/radar/ai/bots/timeseries_groups/USER_AGENT",
+    "fetch_commit": "23f3bf019c784321b4ca56c9ba029a23677218b7",
+    "fetched_at": "2026-12-21T20:24:14Z",
+    "lastUpdated": "2026-12-21T11:30:00Z",
+    "params": {
+      "aggInterval": "1w",
+      "dateEnd": "2026-12-07T00:00:00Z",
+      "dateStart": "2025-12-22T00:00:00Z",
+      "format": "json",
+      "limitPerGroup": "100",
+      "normalization": "PERCENTAGE"
+    },
+    "path": "data/v4/radar_timeseries_user_agent.json",
+    "series_count": 54,
+    "sha256": "f3fffaf6ee8f7e8bb818b14071d845ccaa1ba25c1054b1e1b460a581278ab253",
+    "weeks_kept": 51
+  }
+}

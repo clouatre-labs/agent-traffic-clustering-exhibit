@@ -1,0 +1,49 @@
+{
+  "request": {
+    "api": "https://api.cloudflare.com/client/v4",
+    "endpoint": "https://api.cloudflare.com/client/v4/radar/bots/crawlers/summary/CRAWL_REFER_RATIO",
+    "fetch_commit": "23f3bf019c784321b4ca56c9ba029a23677218b7",
+    "fetched_at": "2026-12-21T20:24:14Z",
+    "params": {
+      "dateRange": "7d"
+    }
+  },
+  "response": {
+    "errors": [],
+    "result": {
+      "meta": {
+        "confidenceInfo": {
+          "annotations": [],
+          "level": null
+        },
+        "dateRange": [
+          {
+            "endTime": "2026-12-21T20:00:00Z",
+            "startTime": "2026-12-14T20:00:00Z"
+          }
+        ],
+        "lastUpdated": "2026-12-21T11:30:00Z",
+        "normalization": "RATIO",
+        "units": [
+          {
+            "name": "*",
+            "value": "requests"
+          }
+        ]
+      },
+      "summary_0": {
+        "Anthropic": "471.109639",
+        "Baidu": "36.617411",
+        "ByteDance": "7.88816",
+        "DuckDuckGo": "1.253867",
+        "Google": "3.172283",
+        "Microsoft": "40.877902",
+        "Mistral": "inf",
+        "OpenAI": "766.085125",
+        "Perplexity": "3830.974026",
+        "Yandex": "27.142803"
+      }
+    },
+    "success": true
+  }
+}
