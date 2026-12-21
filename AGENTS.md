@@ -25,6 +25,13 @@ and the methodology in `METHODOLOGY.md` are immutable after the seal: never edit
   immutable; `python -m scripts.v3.seal --verify` and `python -m scripts.v3.fetch --verify`
   (offline) must pass. `PROTOCOL_v3.md` is frozen before any data fetch; never edit it, `seal/v3/`,
   `results/v3/`, or `figures/v3/` to change a result.
+- v4: the only analysis path is `python -m scripts.v4.analyze --sealed-run`, executed only in CI
+  (`.github/workflows/sealed-run-v4.yml`); locally, run only `--synthetic-selftest`. `seal/v4/` is
+  immutable once written; `python -m scripts.v4.seal --verify` and `python -m scripts.v4.fetch --verify`
+  (offline) must pass. `PROTOCOL_v4.md` is frozen before any data fetch; never edit it, `seal/v4/`,
+  `results/v4/`, or `figures/v4/` to change a result. Never send server-side `/radar/bots` query
+  filters (silently ignored) and never use the deprecated lowercase
+  `timeseries_groups/user_agent` path or the `botKind` filter.
 
 ## Layout
 
@@ -43,6 +50,10 @@ and the methodology in `METHODOLOGY.md` are immutable after the seal: never edit
 - `data/v3/`: fresh Radar retrieval and pins; `scripts/v3/`: v3 fetch, analysis, and seal tool, all pinned by `seal/v3/seal.json`.
 - `seal/v3/seal.json`: v3 pre-registration; sha256 of the protocol, v2 and v3 inputs, the committed v2 sealed outputs, `scripts/v2/` and `scripts/v3/`, `pyproject.toml`, `uv.lock`, and the sealed-run workflow.
 - `results/v3/sealed/`, `figures/v3/`: v3 sealed outputs; written only by the CI sealed run and re-derived byte-for-byte by the CI v3 Re-derivation job.
+- `PROTOCOL_v4.md`: v4 protocol, frozen before the v4 fetch; pinned by `seal/v4/seal.json` (written at freeze time).
+- `scripts/v4/`: v4 fetch, analysis, and seal tool, all pinned by `seal/v4/seal.json`.
+- `data/v4/`: v4 catalog, timeseries, and ai-robots.txt retrieval and pins.
+- `results/v4/sealed/`, `figures/v4/`: v4 sealed outputs; written only by the CI sealed run.
 
 ## Validation
 
@@ -50,3 +61,4 @@ and the methodology in `METHODOLOGY.md` are immutable after the seal: never edit
 - `sha256sum -c integrity/v1.sha256` (the CI Integrity job) must pass: sealed v1 files never change.
 - `uv run --locked python -m scripts.v2.seal --verify` and `uv run --locked python -m scripts.v3.seal --verify` must pass: sealed v2 and v3 files never change.
 - Reproduction: exact pinned commits and sha256 pins in `seal/pins.json`, `METHODOLOGY.md`, `data/v2/pins.json`, `data/v3/pins.json`, and `PROTOCOL_v3.md`.
+- `uv run --locked python -m scripts.v4.seal --verify` must pass once `seal/v4/seal.json` is written: sealed v4 files never change.

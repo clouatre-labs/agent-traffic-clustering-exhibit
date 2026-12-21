@@ -78,3 +78,12 @@ Radar rows and the co-primary series are identical on both platforms. The Linux 
 - No claim that a top-5 allowlist covers a shrinking fraction of traffic: the direction flips with the declared rule, and an in-sample 4-week window supports no trend (D1, D6).
 - No claim of growth in undeclared or impersonating agents from v1: the long tail consists of named, declared bots plus `other`, and no impersonation output exists (D3, D8).
 - No header-signature finding (D3).
+
+
+## v4 pre-registration disclosures
+
+Disclosed before the v4 fetch, per the frozen [PROTOCOL_v4.md](PROTOCOL_v4.md); none of these changes a sealed number.
+
+- **Deprecated lowercase user_agent path replaced.** v2 and v3 pinned the deprecated `/radar/ai/bots/timeseries_groups/user_agent` path for byte-level comparability. v4 switches to the capitalized `USER_AGENT` dimension path (`/radar/ai/bots/timeseries_groups/USER_AGENT`) to be deprecation-safe; the old path still works today but is never sent by v4.
+- **Radar catalog filters are silently ignored.** All server-side `/radar/bots` query filters (categories, accessLevel, contentUse, operator, name, slug, userAgentPatterns, and the deprecated category/kind params) are accepted with HTTP 200 and ignored (live-verified); v4 therefore fetches one `limit=5000` dump and applies all filtering client-side, never trusting a server-side filter.
+- **Version-string drift deferred.** `pyproject.toml` still reads version 0.1.0 while `CITATION.cff` reads 0.2.0; bumping it would invalidate both `seal/v2/seal.json` and `seal/v3/seal.json`, which pin `pyproject.toml` by sha256. The bump is deferred to the v0.3.0 release, whose seal will pin the updated file.
