@@ -1,6 +1,6 @@
 # Methodology v2
 
-Pre-registration draft for the v2 exhibit. This document, the frozen inputs under `data/v2/`, the feature builder under `scripts/v2/`, and the label-free pilot under `results/v2/pilot/` land before any v2 analysis code exists. The next change adds the analysis script and freezes this text, the code, the inputs, the pilot output, and `uv.lock` by hash in a new seal file under `seal/v2/`, before any v2 fit. The v1 protocol in [METHODOLOGY.md](METHODOLOGY.md) and every v1 file under `seal/`, `results/`, and `figures/` stay unchanged.
+Pre-registered: frozen by seal/v2/seal.json. This document, the frozen inputs under `data/v2/`, the feature builder under `scripts/v2/`, and the label-free pilot under `results/v2/pilot/` land before any v2 analysis code exists. The next change adds the analysis script and freezes this text, the code, the inputs, the pilot output, and `uv.lock` by hash in a new seal file under `seal/v2/`, before any v2 fit. The v1 protocol in [METHODOLOGY.md](METHODOLOGY.md) and every v1 file under `seal/`, `results/`, and `figures/` stay unchanged.
 
 ## Why v2 exists
 

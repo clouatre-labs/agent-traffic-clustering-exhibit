@@ -17,6 +17,9 @@ and the methodology in `METHODOLOGY.md` are immutable after the seal: never edit
   pre-registration (new seal file), never an edit to the existing one.
 - No cluster/label agreement number may be computed outside the committed analysis script
   (`scripts/analyze.py`), and never before `seal/seal.json` is satisfied.
+- v2: the only agreement path is `python -m scripts.v2.analyze --sealed-run`, executed only in CI
+  (`.github/workflows/sealed-run-v2.yml`) after `seal/v2/seal.json` is merged; locally, run only
+  `--synthetic-selftest`. `seal/v2/` is immutable; `python -m scripts.v2.seal --verify` must pass.
 
 ## Layout
 
@@ -28,6 +31,9 @@ and the methodology in `METHODOLOGY.md` are immutable after the seal: never edit
 - `figures/`: generated only by committed scripts; never hand-edited.
 - `DEVIATIONS.md`: disclosure log of v1 audit deviations; record new deviations here, never by editing sealed files.
 - `integrity/v1.sha256`: sha256 manifest of every sealed v1 file under `seal/`, `results/`, `figures/`.
+- `scripts/v2/`: v2 feature builder, pilot, analysis (`analyze.py`), and seal tool (`seal.py`), all pinned by `seal/v2/seal.json`.
+- `seal/v2/seal.json`: v2 pre-registration; sha256 of the protocol, frozen inputs, pilot output, `scripts/v2/`, `pyproject.toml`, `uv.lock`, and the sealed-run workflow, plus pilot-derived parameters.
+- `results/v2/sealed/`, `figures/v2/`: v2 sealed outputs; written only by the CI sealed run and re-derived byte-for-byte by the CI v2 Re-derivation job.
 
 ## Validation
 
