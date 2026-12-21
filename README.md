@@ -24,6 +24,8 @@ Does unsupervised clustering of catalogued AI-agent user-agent strings agree wit
 - v1 (superseded): the v1 sealed outputs stay unchanged and verified by [integrity/v1.sha256](integrity/v1.sha256); a post-seal audit disclosed 16 deviations in [DEVIATIONS.md](DEVIATIONS.md). See [History](#history).
 - v3 (sealed result: read): [PROTOCOL_v3.md](PROTOCOL_v3.md) is frozen before the v3 data fetch and pinned by [seal/v3/seal.json](seal/v3/seal.json), which also pins the committed v2 sealed outputs so continuity is byte-for-byte. A fresh Radar retrieval of the frozen 51-week window is stored under [data/v3/](data/v3/) (fetch commit `70dcae1a45a52ac2be09ac840003a7324aa5a382`, 2026-12-21, 51 weeks, 54 series). The sealed run ([Sealed Run v3, CI run 50839734067](https://github.com/clouatre-labs/agent-traffic-clustering-exhibit/actions/runs/50839734067)) executed on `main` at the prereg commit `64d8301e2305f5a4b3090d89dd38f6ba08df651b`; its outputs are committed in [results/v3/sealed/](results/v3/sealed/) and [figures/v3/](figures/v3/), re-derived byte-for-byte by the CI v3 Re-derivation job. See [v3 sealed endpoints](#v3-sealed-endpoints).
 
+- v4 (pre-registered, fetch pending): [PROTOCOL_v4.md](PROTOCOL_v4.md) is frozen before any v4 fetch. Track A (public-data scale and taxonomy extension) only: one client-side-filtered `/radar/bots` catalog dump (limit=5000, offset-verified complete; the documented `botCategory`/`botOperator`/`botVerificationStatus` filters work live but are not sent, so the snapshot stays a single verbatim, sha256-pinnable dump), four weekly timeseries trees on a frozen 51-week window (2025-12-22 to 2026-12-07), the pinned ai-robots.txt corpus, the confirmatory v2 Ward/permutation/Holm protocol on the catalog UA corpus, exploratory operator-vs-bot-vs-purpose drift, and byte-for-byte continuity re-derivation of both the v2 and v3 sealed outputs. Track B (edge-log transfer test) is out of scope for v4: no local edge-log export exists. At freeze time, data lands under [data/v4/](data/v4/), `seal/v4/seal.json` is written, the tag `prereg-v4` is cut, and the CI sealed run produces results/v4/ and figures/v4/. Release mapping: v0.2.0 packages v2 and v3; the next release v0.3.0 packages v3 and v4 and will carry the new version DOI; the concept DOI [10.5281/zenodo.25487120](https://doi.org/10.5281/zenodo.25487120) continues to cite all versions.
+
 ## Corpora
 
 *Table 1: Checksum-pinned v2 inputs; pins live in [data/v2/pins.json](data/v2/pins.json).*
@@ -122,6 +124,10 @@ Not evaluable in v2: header-presence, request-cadence, signature-conflict, and i
 | v3 pre-registration | Is the v3 analysis sealed before the run? | complete | [seal/v3/seal.json](seal/v3/seal.json) |
 | v3 sealed run | Do the drift backtest, change-point dating, and operator-vs-category tests read? | complete, CI run 50839734067 | [results/v3/sealed/](results/v3/sealed/), [figures/v3/](figures/v3/) |
 
+| v4 protocol (#v4) | Is the v4 protocol frozen before any new data fetch? | complete | [PROTOCOL_v4.md](PROTOCOL_v4.md) |
+| v4 retrieval | Is the catalog, timeseries, and ai-robots.txt retrieval pinned? | pending, at freeze time | [data/v4/](data/v4/) |
+| v4 pre-registration | Is the v4 analysis sealed before the run? | pending, at freeze time | `seal/v4/seal.json`, tag `prereg-v4` |
+
 ## Repository Layout
 
 - [METHODOLOGY-v2.md](METHODOLOGY-v2.md) and [seal/v2/seal.json](seal/v2/seal.json) - the v2 protocol and its seal (sha256 of protocol, inputs, pilot, `scripts/v2/`, `pyproject.toml`, `uv.lock`, and the sealed-run workflow)
@@ -134,6 +140,10 @@ Not evaluable in v2: header-presence, request-cadence, signature-conflict, and i
 - [scripts/v3/](scripts/v3/) - v3 retrieval, sealed analysis (drift backtest, change-point dating, operator-vs-category test, v2 continuity re-derivation), and seal tool
 - [data/v3/](data/v3/) - fresh Radar retrieval and pins (fetch commit and response meta recorded)
 - [results/v3/sealed/](results/v3/sealed/) and [figures/v3/](figures/v3/) - v3 sealed outputs, written only by the CI sealed run and re-derived byte-for-byte by the CI v3 Re-derivation job
+
+- [PROTOCOL_v4.md](PROTOCOL_v4.md) and `seal/v4/seal.json` (written at freeze time) - the v4 protocol and its seal (sha256 of protocol, v2/v3/v4 inputs, the committed v2 and v3 sealed outputs, `scripts/v2/`, `scripts/v3/`, `scripts/v4/`, `pyproject.toml`, `uv.lock`, and the sealed-run workflow)
+- `scripts/v4/` - v4 fetch (catalog dump, timeseries trees, ai-robots.txt pin), sealed analysis (confirmatory Track A clustering, exploratory drift, v2+v3 continuity re-derivation), and seal tool
+- `data/v4/`, `results/v4/sealed/`, `figures/v4/` - v4 frozen inputs, sealed outputs, and figures (written only by the CI sealed run at freeze time)
 
 ## Reproduction
 
@@ -163,6 +173,16 @@ Not evaluable in v2: header-presence, request-cadence, signature-conflict, and i
    ```
 
    The v3 sealed run (`python -m scripts.v3.analyze --sealed-run`) is CI-only: it re-derives the v2 sealed outputs byte-for-byte, backtests the 5.0 pp drift rule at every 13-week boundary, dates the change points against the 2026-07-01 and 2026-09-15 policy events, and runs the exploratory ClaudeBot vs Claude-SearchBot operator-vs-category test.
+
+5. For v4 (after freeze), verify all three seals and run the v4 synthetic self-test (no real data is analysed locally):
+
+   ```bash
+   uv run --locked python -m scripts.v4.seal --verify
+   uv run --locked python -m scripts.v4.fetch --verify
+   uv run --locked python -m scripts.v4.analyze --synthetic-selftest
+   ```
+
+   The v4 sealed run (`python -m scripts.v4.analyze --sealed-run`) is CI-only: it verifies `seal/v4/seal.json`, re-derives the v2 and v3 sealed outputs byte-for-byte, runs the confirmatory Track A clustering of the catalog corpus plus the ai-robots.txt arm, and reports the exploratory drift and metadata endpoints.
 
 ## History
 

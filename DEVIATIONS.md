@@ -78,3 +78,12 @@ Radar rows and the co-primary series are identical on both platforms. The Linux 
 - No claim that a top-5 allowlist covers a shrinking fraction of traffic: the direction flips with the declared rule, and an in-sample 4-week window supports no trend (D1, D6).
 - No claim of growth in undeclared or impersonating agents from v1: the long tail consists of named, declared bots plus `other`, and no impersonation output exists (D3, D8).
 - No header-signature finding (D3).
+
+
+## v4 pre-registration disclosures
+
+Pre-seal protocol notes, disclosed before the v4 fetch and before `seal/v4/seal.json` exists, per the frozen [PROTOCOL_v4.md](PROTOCOL_v4.md); unlike the v1 post-seal audit deviations above, none of these post-dates a sealed run and none changes a sealed number.
+
+- **Deprecated lowercase user_agent path replaced.** v2 and v3 pinned the deprecated `/radar/ai/bots/timeseries_groups/user_agent` path for byte-level comparability. v4 switches to the capitalized `USER_AGENT` dimension path (`/radar/ai/bots/timeseries_groups/USER_AGENT`) to be deprecation-safe; the old path still works today but is never sent by v4.
+- **Radar catalog: undocumented filter params silently ignored; documented filters work but are not used.** Query params named after response-body fields (`categories`, `accessLevel`, `contentUse`, `operator`, `name`, `slug`, `userAgentPatterns`, plus the deprecated `category`/`kind`) are accepted with HTTP 200 and silently ignored (live-verified); they are response fields to parse, not documented filters. The documented query filters (`botCategory`, `botOperator`, `botVerificationStatus`, with `limit`, `offset`, `format`) do work (live-verified: `botOperator=OpenAI` returns only OpenAI-operated bots). v4 still sends none of them and fetches one `limit=5000` dump, filtering client-side: a single verbatim dump gives a complete, sha256-pinnable snapshot, and `offset=2234` returns an empty page, proving no silent truncation.
+- **Version-string drift deferred.** `pyproject.toml` still reads version 0.1.0 while `CITATION.cff` reads 0.2.0; bumping it would invalidate both `seal/v2/seal.json` and `seal/v3/seal.json`, which pin `pyproject.toml` by sha256. The bump is deferred to the v0.3.0 release, whose seal will pin the updated file.
