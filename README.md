@@ -16,7 +16,7 @@ Does unsupervised clustering of catalogued AI-agent user-agent strings agree wit
 
 ## Status
 
-**v2 sealed result: read.** The sealed run ([Sealed Run v2, CI run 50710927060](https://github.com/clouatre/agent-traffic-clustering-exhibit/actions/runs/50710927060)) executed on `main` at commit `894667f3e284ab4c52f8169477c0e98b4fd56196`, the commit tagged `prereg-v2`. Its outputs are committed byte-for-byte in [results/v2/sealed/](results/v2/sealed/) and [figures/v2/](figures/v2/), and the required CI v2 Re-derivation job re-runs the sealed analysis and diffs both directories byte-for-byte.
+**v2 sealed result: read.** The sealed run ([Sealed Run v2, CI run 50710927060](https://github.com/clouatre-labs/agent-traffic-clustering-exhibit/actions/runs/50710927060)) executed on `main` at commit `894667f3e284ab4c52f8169477c0e98b4fd56196`, the commit tagged `prereg-v2`. Its outputs are committed byte-for-byte in [results/v2/sealed/](results/v2/sealed/) and [figures/v2/](figures/v2/), and the required CI v2 Re-derivation job re-runs the sealed analysis and diffs both directories byte-for-byte.
 
 - Primary (confirmatory): both Mintlify arms reject H0 after Holm step-down at alpha 0.05. The ARIs (0.1845 and 0.1415) sit well above the null 95th percentiles (0.0765 and 0.0708) but far below the 0.65 conventionally read as poor recovery (Steinley, 2004), where ARI 1 is perfect agreement.
 - Radar endpoints (descriptive only): the Radar series was viewed during the v2 design, so allowlist coverage, change points, and trend carry no inference.
@@ -131,4 +131,4 @@ v1 (protocol [METHODOLOGY.md](METHODOLOGY.md), seal [seal/seal.json](seal/seal.j
 
 If you cite this work, see [CITATION.cff](CITATION.cff) or:
 
-Clouatre, Hugues. *Agent Traffic Clustering Exhibit*. Version 0.1.0, released 2026-12-20. Apache-2.0. Dataset, https://github.com/clouatre/agent-traffic-clustering-exhibit.
+Clouatre, Hugues. *Agent Traffic Clustering Exhibit*. Version 0.1.0, released 2026-12-20. Apache-2.0. Dataset, https://github.com/clouatre-labs/agent-traffic-clustering-exhibit.
