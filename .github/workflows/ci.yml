@@ -73,6 +73,24 @@ jobs:
       - name: Unit tests
         run: uv run --locked pytest -q
 
+  citation:
+    name: Citation Metadata
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Validate CITATION.cff
+        run: uvx cffconvert@2.0.0 --validate
+      - name: Validate .zenodo.json
+        run: python3 -m json.tool .zenodo.json > /dev/null
+
   integrity:
     name: Integrity
     runs-on: ubuntu-26.04-arm
@@ -179,7 +197,7 @@ jobs:
     name: CI Result
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 5
-    needs: [changes, schema, integrity, seal-v2, v2-rederivation, v1-linux-rederivation]
+    needs: [changes, schema, citation, integrity, seal-v2, v2-rederivation, v1-linux-rederivation]
     if: always()
     permissions: {}
     steps:
@@ -187,14 +205,19 @@ jobs:
         env:
           CHANGES: ${{ needs.changes.result }}
           SCHEMA: ${{ needs.schema.result }}
+          CITATION: ${{ needs.citation.result }}
           INTEGRITY: ${{ needs.integrity.result }}
           SEAL_V2: ${{ needs.seal-v2.result }}
           V2_REDERIVATION: ${{ needs.v2-rederivation.result }}
           REDERIVATION: ${{ needs.v1-linux-rederivation.result }}
         run: |
-          echo "changes=$CHANGES schema=$SCHEMA integrity=$INTEGRITY seal-v2=$SEAL_V2 v2-rederivation=$V2_REDERIVATION v1-linux-rederivation=$REDERIVATION (informational)"
+          echo "changes=$CHANGES schema=$SCHEMA citation=$CITATION integrity=$INTEGRITY seal-v2=$SEAL_V2 v2-rederivation=$V2_REDERIVATION v1-linux-rederivation=$REDERIVATION (informational)"
           if [[ "$CHANGES" != "success" || "$INTEGRITY" != "success" || "$SEAL_V2" != "success" ]]; then
             echo "::error::Changes, Integrity, or Seal v2 did not succeed."
+            exit 1
+          fi
+          if [[ "$CITATION" != "success" && "$CITATION" != "skipped" ]]; then
+            echo "::error::Citation Metadata did not succeed."
             exit 1
           fi
           if [[ "$SCHEMA" != "success" && "$SCHEMA" != "skipped" ]]; then
