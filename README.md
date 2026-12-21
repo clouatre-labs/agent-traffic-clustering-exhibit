@@ -7,11 +7,11 @@
 [![Corpora](https://img.shields.io/badge/corpora-2-orange)](#corpora)
 [![Schema](https://img.shields.io/badge/schema-validated-green)](validate_schema.py)
 
-</div>
-
 ## Abstract
 
 Does unsupervised clustering of agent and crawler web traffic recover known AI bot operators, and how much request volume sits outside the published allowlists that sites use to admit declared agents? This exhibit answers both questions on two publicly documented, checksum-pinned corpora: Cloudflare Radar AI bot aggregates and the Mintlify agent-traffic corpus. Every corpus is reduced to per-agent records whose feature space is pinned before any analysis: header-presence bits plus an L2-normalized, version-masked user-agent token bag, block-weighted so the maximum Euclidean distance in the concatenated vector is exactly 2. K-means, DBSCAN, and agglomerative Ward cluster the pinned space; agreement with known-operator labels is measured by adjusted Rand index against a 10,000-permutation null under a sealed reading criterion, with k chosen by silhouette argmax. On the labeled Mintlify corpus, operator structure is weak but statistically detectable (k-means ARI 0.0397, p=0.0013; Ward ARI 0.0449, p=0.0002; DBSCAN with the sealed eps is not significant), while on the Radar corpus every family scores ARI 0.0 because each aggregated record carries a unique operator label. Descriptively, the long-tail share of Radar AI bot request volume outside a pinned top-5 user-agent allowlist falls from 0.3591 to 0.3373 across the pinned four-week window: roughly a third of AI bot traffic remains outside the published allowlists. The primary result is sealed before analysis; all other findings are descriptive.
+
+</div>
 
 ## Status
 
@@ -55,15 +55,15 @@ Does unsupervised clustering of agent and crawler web traffic recover known AI b
 
 ![Scatter plots of each corpus in 2-D principal-component space of the pinned primary feature space. Points are colored by predicted k-means cluster and shaped by known-operator label.](figures/fig1-pca-cluster-map.png)
 
-*Figure 1: 2-D PCA cluster map of the pinned primary space, colored by predicted cluster with operator labels as shape markers. Concordant color-shape pairing indicates agreement between clustering and labels; the Mintlify corpus shows weak concordance, consistent with the small primary ARIs in Table 2.*
+*Figure 1: 2-D PCA cluster map of the pinned primary space, colored by predicted cluster with operator labels as shape markers; one-column operator legends sit outside each panel. Concordant color-shape pairing indicates agreement between clustering and labels; the Mintlify corpus shows weak concordance, consistent with the small primary ARIs in Table 2.*
 
 ![Stacked bar chart over the Radar weeks in the pinned window. Each bar shows the fraction of request volume inside the pinned top-5 user-agent allowlist (bottom) versus the long-tail share outside the allowlist (top).](figures/fig2-allowlist-coverage.png)
 
-*Figure 2: Allowlist coverage over the pinned four-week Radar window. The long-tail share outside the pinned top-5 allowlist falls from 0.3591 to 0.3373; the movement is descriptive, with no causal claim.*
+*Figure 2: Allowlist coverage over the pinned four-week Radar window, with per-week inside and long-tail share value labels and a percent-formatted axis. The long-tail share outside the pinned top-5 allowlist falls from 0.3591 to 0.3373; the movement is descriptive, with no causal claim.*
 
 ![Heatmaps of the five header-presence bits per predicted cluster. Cell value is the fraction of records in the cluster with that bit set; the Radar corpus is uniformly zero because its aggregates do not expose header presence.](figures/fig3-header-signature-heatmap.png)
 
-*Figure 3: Header-signature heatmap per predicted cluster. Header presence separates clusters only on the Mintlify corpus, whose raw records expose headers; the Radar corpus is uniformly zero.*
+*Figure 3: Header-signature heatmap per predicted cluster, with per-cell values annotated on a per-panel color range. Header presence separates clusters only on the Mintlify corpus, whose raw records expose headers; the Radar panel is uniformly 0.00, a documented labeling artifact noted in the figure footnote.*
 
 ## Repository Layout
 

@@ -254,6 +254,18 @@ def co_primary(seal):
 
 
 def make_figures(fit_by_corpus, co_primary_data):
+    """Render the three exhibit figures in the house style (Okabe-Ito palette,
+    left-loc panel titles, dashed alpha-0.4 grid behind data, value labels on
+    bars, provenance footnote via fig.text).
+
+    Regenerate with:
+        uv run python scripts/analyze.py --sealed-run
+
+    Every drawn value is read from committed data: the per-agent records in
+    results/raw/ (fitted here under the pinned feature space) and the
+    co-primary allowlist shares derived from the committed Radar window.
+    Deterministic: no randomness beyond PCA(random_state=0).
+    """
     import matplotlib
 
     matplotlib.use("Agg")
@@ -263,11 +275,39 @@ def make_figures(fit_by_corpus, co_primary_data):
     figures_dir = REPO_ROOT / "figures"
     figures_dir.mkdir(exist_ok=True)
 
-    # Figure 1: 2-D PCA cluster map per corpus.
+    BLUE, ORANGE, GREEN, VERMILION, PURPLE, SKY, YELLOW, GREY = (
+        "#0072B2",
+        "#E69F00",
+        "#009E73",
+        "#D55E00",
+        "#CC79A7",
+        "#56B4E9",
+        "#F0E442",
+        "#999999",
+    )
+    CLUSTER_COLORS = [BLUE, ORANGE, GREEN, VERMILION, PURPLE, SKY, YELLOW, GREY]
     corpora = sorted(fit_by_corpus)
-    fig, axes = plt.subplots(1, len(corpora), figsize=(6 * len(corpora), 5), squeeze=False)
+    provenance = (
+        "Data: committed raw records in results/raw/ under the pinned feature space "
+        "(seal/seal.json); every value is read from committed artifacts."
+    )
+
+    def style_axis(ax):
+        ax.yaxis.grid(True, linestyle="--", alpha=0.4, zorder=0)
+        ax.xaxis.grid(True, linestyle="--", alpha=0.4, zorder=0)
+        ax.set_axisbelow(True)
+        ax.tick_params(labelsize=8.5)
+
+    # Figure 1: 2-D PCA cluster map per corpus. Manual axes reserve a
+    # one-column legend gutter to the right of each panel, so no legend can
+    # sit on top of a plot or another panel.
+    fig = plt.figure(figsize=(14.5, 8.2))
+    axes = [
+        fig.add_axes([0.055, 0.09, 0.335, 0.78]),
+        fig.add_axes([0.585, 0.09, 0.225, 0.78]),
+    ]
     markers = "o s D ^ v P X *".split()
-    for ax, name in zip(axes[0], corpora):
+    for ax, name in zip(axes, corpora):
         state = fit_by_corpus[name]
         proj = PCA(n_components=2, random_state=0).fit_transform(state["space"])
         clusters = state["labels"]["kmeans"]
@@ -284,49 +324,61 @@ def make_figures(fit_by_corpus, co_primary_data):
                     ax.scatter(
                         proj[idx, 0],
                         proj[idx, 1],
-                        c=f"C{cluster}",
+                        c=CLUSTER_COLORS[cluster % len(CLUSTER_COLORS)],
                         marker=marker_of[op],
                         label=op if cluster == clusters[idx[0]] else None,
                         edgecolors="k",
-                        linewidths=0.5,
-                        s=60,
+                        linewidths=0.4,
+                        s=28,
+                        zorder=3,
                     )
-        ax.set_title(f"{name} (k={state['k']})")
-        ax.set_xlabel("PC1")
-        ax.set_ylabel("PC2")
-        ax.legend(fontsize=7, loc="best")
-    fig.suptitle("Predicted clusters in 2-D PCA of the pinned primary space")
-    fig.tight_layout()
-    fig.savefig(figures_dir / "fig1-pca-cluster-map.png", dpi=150)
+        ax.set_title(f"{name} (k={state['k']})", fontsize=10, loc="left")
+        ax.set_xlabel("PC1", fontsize=9)
+        ax.set_ylabel("PC2", fontsize=9)
+        style_axis(ax)
+        ax.legend(
+            bbox_to_anchor=(1.01, 1.0),
+            loc="upper left",
+            fontsize=6,
+            ncol=1,
+            frameon=False,
+            markerscale=0.8,
+            handlelength=1.2,
+            labelspacing=0.2,
+            borderaxespad=0.0,
+        )
+    fig.suptitle("Predicted clusters in 2-D PCA of the pinned primary space", fontsize=11, fontweight="bold")
+    fig.text(0.5, 0.006, provenance, ha="center", va="bottom", fontsize=8, style="italic", color="#555555")
+    fig.savefig(figures_dir / "fig1-pca-cluster-map.png", dpi=150, bbox_inches="tight", pad_inches=0.3)
     plt.close(fig)
 
     # Figure 2: allowlist coverage vs long-tail share over the Radar window.
-    fig, ax = plt.subplots(figsize=(8, 5))
+    fig, ax = plt.subplots(figsize=(8, 4.8))
     weeks = co_primary_data["weeks"]
     x = range(len(weeks))
-    ax.bar(
-        x,
-        co_primary_data["inside_allowlist"],
-        label="inside pinned top-5 allowlist",
-    )
-    ax.bar(
-        x,
-        co_primary_data["outside_allowlist"],
-        bottom=co_primary_data["inside_allowlist"],
-        label="outside allowlist (long tail)",
-    )
+    inside = co_primary_data["inside_allowlist"]
+    outside = co_primary_data["outside_allowlist"]
+    ax.bar(x, inside, color=BLUE, label="inside pinned top-5 allowlist", zorder=3)
+    ax.bar(x, outside, bottom=inside, color=ORANGE, label="outside allowlist (long tail)", zorder=3)
+    for i in x:
+        ax.text(i, inside[i] / 2, f"{inside[i]:.1%}", ha="center", va="center", fontsize=8.5, color="white", zorder=4)
+        ax.text(i, inside[i] + outside[i] / 2, f"{outside[i]:.1%}", ha="center", va="center", fontsize=8.5, color="white", zorder=4)
     ax.set_xticks(list(x))
-    ax.set_xticklabels(weeks, rotation=30, ha="right", fontsize=8)
-    ax.set_ylabel("fraction of request volume")
+    ax.set_xticklabels(weeks, fontsize=9)
+    ax.set_ylabel("fraction of request volume", fontsize=9)
     ax.set_ylim(0, 1)
-    ax.set_title("Allowlist coverage versus long-tail share, per Radar week")
-    ax.legend()
-    fig.tight_layout()
-    fig.savefig(figures_dir / "fig2-allowlist-coverage.png", dpi=150)
+    ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
+    ax.set_yticklabels(["0%", "20%", "40%", "60%", "80%", "100%"], fontsize=8.5)
+    ax.set_title("Allowlist coverage versus long-tail share, per Radar week", fontsize=10, loc="left")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, frameon=False, fontsize=9)
+    style_axis(ax)
+    fig.text(0.5, 0.012, provenance, ha="center", va="bottom", fontsize=8, style="italic", color="#555555")
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    fig.savefig(figures_dir / "fig2-allowlist-coverage.png", dpi=150, bbox_inches="tight", pad_inches=0.3)
     plt.close(fig)
 
     # Figure 3: header-signature heatmap per cluster (corpora with true bits).
-    fig, axes = plt.subplots(1, len(corpora), figsize=(6 * len(corpora), 4), squeeze=False)
+    fig, axes = plt.subplots(1, len(corpora), figsize=(6 * len(corpora), 4.2), squeeze=False)
     for ax, name in zip(axes[0], corpora):
         state = fit_by_corpus[name]
         clusters = sorted(set(state["labels"]["kmeans"]))
@@ -339,15 +391,38 @@ def make_figures(fit_by_corpus, co_primary_data):
                     for bit in HEADER_BITS
                 ]
             )
-        ax.imshow(grid, cmap="Blues", vmin=0, vmax=1, aspect="auto")
+        vmax = max(max(row) for row in grid)
+        ax.imshow(grid, cmap="Blues", vmin=0, vmax=vmax, aspect="auto")
+        for r in range(len(clusters)):
+            for c in range(len(HEADER_BITS)):
+                ax.text(
+                    c,
+                    r,
+                    f"{grid[r][c]:.2f}",
+                    ha="center",
+                    va="center",
+                    fontsize=8,
+                    color="white" if grid[r][c] > 0.5 * vmax else "#222222",
+                )
         ax.set_xticks(range(len(HEADER_BITS)))
-        ax.set_xticklabels(HEADER_BITS, rotation=30, ha="right", fontsize=8)
+        ax.set_xticklabels(HEADER_BITS, fontsize=8)
         ax.set_yticks(range(len(clusters)))
-        ax.set_yticklabels([f"cluster {c}" for c in clusters])
-        ax.set_title(name)
-    fig.suptitle("Header-presence signature per cluster (fraction of records with bit set)")
-    fig.tight_layout()
-    fig.savefig(figures_dir / "fig3-header-signature-heatmap.png", dpi=150)
+        ax.set_yticklabels([f"cluster {c}" for c in clusters], fontsize=8.5)
+        ax.set_title(f"{name} (k={state['k']})", fontsize=10, loc="left")
+    fig.suptitle("Header-presence signature per cluster (fraction of records with bit set)", fontsize=11, fontweight="bold")
+    fig.text(
+        0.5,
+        0.012,
+        "Radar panel is uniformly 0.00: its aggregates do not expose header presence "
+        "(documented labeling artifact). " + provenance,
+        ha="center",
+        va="bottom",
+        fontsize=8,
+        style="italic",
+        color="#555555",
+    )
+    fig.tight_layout(rect=(0, 0.05, 1, 0.93))
+    fig.savefig(figures_dir / "fig3-header-signature-heatmap.png", dpi=150, bbox_inches="tight", pad_inches=0.3)
     plt.close(fig)
 
     return [
