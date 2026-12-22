@@ -8,20 +8,8 @@ authors:
     orcid: "https://orcid.org/0009-0002-4291-1999"
     affiliation: "Universit\u00e9 de Bordeaux"
 repository-code: https://github.com/clouatre-labs/agent-traffic-clustering-exhibit
-doi: 10.5281/zenodo.25504420
-identifiers:
-  - value: 10.5281/zenodo.25487120
-    type: doi
-    description: Concept DOI (all versions)
-  - value: 10.5281/zenodo.25487121
-    type: doi
-    description: Version-specific DOI for v0.1.0
-  - value: 10.5281/zenodo.25496529
-    type: doi
-    description: Version-specific DOI for v0.2.0 (v3)
-  - value: 10.5281/zenodo.25504420
-    type: doi
-    description: Version-specific DOI for v0.3.0 (v4)
+url: https://clouatre.ca/posts/clustering-the-crawlers/
+doi: 10.5281/zenodo.25487120
 license: Apache-2.0
 date-released: "2026-12-21"
 version: "0.3.0"

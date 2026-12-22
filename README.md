@@ -213,4 +213,6 @@ v1 (protocol [METHODOLOGY.md](METHODOLOGY.md), seal [seal/seal.json](seal/seal.j
 
 If you cite this work, see [CITATION.cff](CITATION.cff) or:
 
-Clouatre, Hugues. *Agent Traffic Clustering Exhibit*. Version 0.2.0, released 2026-12-21. Apache-2.0. Dataset, https://github.com/clouatre-labs/agent-traffic-clustering-exhibit. Release v0.2.0 and DOI [10.5281/zenodo.25496529](https://doi.org/10.5281/zenodo.25496529) archive the exhibit; the concept DOI [10.5281/zenodo.25487120](https://doi.org/10.5281/zenodo.25487120) cites all versions.
+Clouatre, Hugues. *Agent Traffic Clustering Exhibit*. Apache-2.0. Dataset, https://github.com/clouatre-labs/agent-traffic-clustering-exhibit. Archived on Zenodo; the concept DOI [10.5281/zenodo.25487120](https://doi.org/10.5281/zenodo.25487120) cites all versions.
+
+The practitioner-facing companion post is published at <https://clouatre.ca/posts/clustering-the-crawlers/> and is recorded in the Zenodo metadata as an `isSupplementedBy` related identifier.
