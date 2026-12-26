@@ -65,3 +65,7 @@ and the methodology in `METHODOLOGY.md` are immutable after the seal: never edit
 - `uv run --locked python -m scripts.v2.seal --verify` and `uv run --locked python -m scripts.v3.seal --verify` must pass: sealed v2 and v3 files never change.
 - Reproduction: exact pinned commits and sha256 pins in `seal/pins.json`, `METHODOLOGY.md`, `data/v2/pins.json`, `data/v3/pins.json`, and `PROTOCOL_v3.md`.
 - `uv run --locked python -m scripts.v4.seal --verify` must pass once `seal/v4/seal.json` is written: sealed v4 files never change.
+
+## Issues and pull requests
+
+Before writing an issue or PR body, run `gh repo view --json issueTemplates,pullRequestTemplates` and fill in every heading of the matching template. Templates are inherited from [clouatre-labs/.github](https://github.com/clouatre-labs/.github), so this repo has no copies.
